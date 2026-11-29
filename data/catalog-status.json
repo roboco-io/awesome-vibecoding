@@ -5517,6 +5517,35 @@
       ],
       "reviewed_on": "2026-11-22",
       "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/86"
+    },
+    {
+      "id": "resource-soloknuckle",
+      "name": "Soloknuckle",
+      "url": "https://github.com/z99wE/soloknuckle",
+      "aliases": [
+        "https://github.com/z99wE/soloknuckle"
+      ],
+      "category": "quality",
+      "status": "active",
+      "location": "extended",
+      "verified_on": "2026-11-29",
+      "scores": {
+        "activity": 2,
+        "documentation": 2,
+        "access": 2,
+        "independent_sources": 2,
+        "category_fit": 2
+      },
+      "scored_on": "2026-11-29",
+      "evidence_urls": [
+        "https://www.npmjs.com/package/soloknuckle",
+        "https://www.pkgstats.com/pkg:soloknuckle",
+        "https://hermes-agent.nousresearch.com/marketplace/soloknuckle",
+        "https://www.ulpi.io/en/marketplace/plugins/soloknuckle",
+        "https://soloknuckle.pages.dev/"
+      ],
+      "reviewed_on": "2026-11-29",
+      "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/89"
     }
   ]
 }
