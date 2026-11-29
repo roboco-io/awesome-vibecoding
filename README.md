@@ -27,10 +27,8 @@ Recent reviews and material changes from the last 30 days, newest first. A revie
 <!-- recent-updates:start -->
 | Verified on | Update | What changed |
 |---|---|---|
-| 2026-10-28 | [Nhost](#resource-nhost) | Reviewed addition: managed Postgres, GraphQL, auth, storage and functions backend whose CLI MCP server reads the schema, runs only the allowed queries and manages permissions and migrations; free Starter plan, Pro from $25/mo, MIT and self-hostable. |
-| 2026-10-20 | [Ralph Loop Model Benchmark](#resource-ralph-loop-model-benchmark) | Reviewed addition: compares 22 model and harness combinations on finishing a RealWorld backend without human help; free, four languages. |
-| 2026-10-20 | [Language Benchmark](#resource-language-benchmark) | Reviewed addition: compares how well Claude Code builds the same backend in 10 programming languages across 24 metrics; free, four languages. |
-| 2026-10-18 | [Preflight](#resource-preflight) | Reviewed addition: builds a tailored security-check prompt for the user's own coding agent and reprioritizes the findings; 2 free checks per month, paid credits; no code upload. |
+
+No verified changes recorded in the last 30 days.
 <!-- recent-updates:end -->
 
 </details>

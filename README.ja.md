@@ -27,10 +27,8 @@
 <!-- recent-updates:start -->
 | 確認日 | 更新項目 | 変更内容 |
 |---|---|---|
-| 2026-10-28 | [Nhost](#resource-nhost) | レビュー後に追加：CLIのMCPサーバーを備えたマネージドPostgres・GraphQL・認証・ストレージ・関数のバックエンド。スキーマを読み、許可されたクエリのみを実行し、権限とマイグレーションを管理できる。無料Starterプラン、Proは月$25から、MITでセルフホスト可能。 |
-| 2026-10-20 | [Ralph Loop Model Benchmark](#resource-ralph-loop-model-benchmark) | レビュー後に追加：22のモデル・ハーネスの組み合わせが人の介入なしにRealWorldバックエンドを完成できるかを比較。無料、4言語。 |
-| 2026-10-20 | [Language Benchmark](#resource-language-benchmark) | レビュー後に追加：Claude Codeが同じバックエンドを10のプログラミング言語で実装した結果を24の指標で比較。無料、4言語。 |
-| 2026-10-18 | [Preflight](#resource-preflight) | レビュー後に追加：利用中のコーディングエージェント向けのセキュリティチェック用プロンプトを生成し、結果を優先度別に再整理。月2件無料、追加クレジットは有料。コードアップロード不要。 |
+
+過去30日間に記録された検証済みの変更はありません。
 <!-- recent-updates:end -->
 
 </details>

@@ -27,10 +27,8 @@
 <!-- recent-updates:start -->
 | 검증일 | 업데이트 | 변경 사항 |
 |---|---|---|
-| 2026-10-28 | [Nhost](#resource-nhost) | 검토 후 추가: 관리형 Postgres·GraphQL·인증·스토리지·함수 백엔드로, CLI MCP 서버가 스키마를 읽고 허용된 쿼리만 실행하며 권한과 마이그레이션을 관리; 무료 Starter 요금제, Pro 월 $25부터, MIT 및 자체 호스팅 가능. |
-| 2026-10-20 | [Ralph Loop Model Benchmark](#resource-ralph-loop-model-benchmark) | 검토 후 추가: 22개 모델·하니스 조합이 사람 개입 없이 RealWorld 백엔드를 완성하는지 비교; 무료, 4개 언어. |
-| 2026-10-20 | [Language Benchmark](#resource-language-benchmark) | 검토 후 추가: Claude Code가 같은 백엔드를 10개 프로그래밍 언어로 구현한 결과를 24개 지표로 비교; 무료, 4개 언어. |
-| 2026-10-18 | [Preflight](#resource-preflight) | 검토 후 추가: 사용 중인 코딩 에이전트에 맞춘 보안 점검 프롬프트를 만들고 결과를 우선순위로 재정리; 월 2건 묣료, 추가 크레딧 유료; 코드 업로드 불필요. |
+
+최근 30일 동안 기록된 검증된 변경 사항이 없습니다.
 <!-- recent-updates:end -->
 
 </details>
