@@ -5574,6 +5574,36 @@
       ],
       "reviewed_on": "2026-11-29",
       "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/91"
+    },
+    {
+      "id": "resource-greta-sh",
+      "name": "Greta.sh",
+      "url": "https://greta.sh",
+      "aliases": [
+        "https://greta.sh"
+      ],
+      "category": "apps",
+      "status": "active",
+      "location": "extended",
+      "verified_on": "2026-12-01",
+      "scores": {
+        "activity": 2,
+        "documentation": 2,
+        "access": 2,
+        "independent_sources": 2,
+        "category_fit": 2
+      },
+      "scored_on": "2026-12-01",
+      "evidence_urls": [
+        "https://greta.sh",
+        "https://www.greta.sh/pricing",
+        "https://www.greta.sh/build",
+        "https://www.producthunt.com/products/gretabyquestera",
+        "https://www.trustpilot.com/review/greta.sh",
+        "https://digitalmarketingsupermarket.com/ai-tools/greta-sh/"
+      ],
+      "reviewed_on": "2026-12-01",
+      "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/93"
     }
   ]
 }
