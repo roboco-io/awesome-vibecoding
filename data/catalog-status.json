@@ -5631,6 +5631,33 @@
       ],
       "reviewed_on": "2026-12-07",
       "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/98"
+    },
+    {
+      "id": "resource-zal",
+      "name": "ZAL (ZeroLog Agent Language)",
+      "url": "https://github.com/ZerologCH/zal",
+      "aliases": [
+        "https://github.com/ZerologCH/zal"
+      ],
+      "category": "delivery",
+      "status": "active",
+      "location": "extended",
+      "verified_on": "2026-12-09",
+      "scores": {
+        "activity": 2,
+        "documentation": 2,
+        "access": 2,
+        "independent_sources": 1,
+        "category_fit": 1
+      },
+      "scored_on": "2026-12-09",
+      "evidence_urls": [
+        "https://github.com/ZerologCH/zal",
+        "https://github.com/ai-boost/awesome-harness-engineering/pull/636",
+        "https://zerolog.ch/faq"
+      ],
+      "reviewed_on": "2026-12-09",
+      "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/104"
     }
   ]
 }
