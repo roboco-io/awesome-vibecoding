@@ -5658,6 +5658,33 @@
       ],
       "reviewed_on": "2026-12-09",
       "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/104"
+    },
+    {
+      "id": "resource-free-llm-api-hub",
+      "name": "Free LLM API Hub",
+      "url": "https://github.com/pacocartones/free-llm-api-hub",
+      "aliases": [
+        "https://github.com/pacocartones/free-llm-api-hub"
+      ],
+      "category": "context",
+      "status": "active",
+      "location": "extended",
+      "verified_on": "2026-12-11",
+      "scores": {
+        "activity": 2,
+        "documentation": 2,
+        "access": 2,
+        "independent_sources": 2,
+        "category_fit": 1
+      },
+      "scored_on": "2026-12-11",
+      "evidence_urls": [
+        "https://github.com/pacocartones/free-llm-api-hub",
+        "https://www.npmjs.com/package/free-llm-api-hub-mcp",
+        "https://registry.modelcontextprotocol.io/v0/servers/io.github.pacocartones%2Ffree-llm-api-hub/versions/0.2.1"
+      ],
+      "reviewed_on": "2026-12-11",
+      "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/106"
     }
   ]
 }
