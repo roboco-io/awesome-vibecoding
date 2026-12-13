@@ -5714,6 +5714,34 @@
       ],
       "reviewed_on": "2026-12-11",
       "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/108"
+    },
+    {
+      "id": "resource-punchtape",
+      "name": "punchtape",
+      "url": "https://github.com/neurophant/punchtape",
+      "aliases": [
+        "https://github.com/neurophant/punchtape"
+      ],
+      "category": "quality",
+      "status": "active",
+      "location": "extended",
+      "verified_on": "2026-12-13",
+      "scores": {
+        "activity": 2,
+        "documentation": 2,
+        "access": 2,
+        "independent_sources": 1,
+        "category_fit": 2
+      },
+      "scored_on": "2026-12-13",
+      "evidence_urls": [
+        "https://github.com/neurophant/punchtape",
+        "https://github.com/neurophant/punchtape/tree/main/docs",
+        "https://punchtape.dev/",
+        "https://doi.org/10.2139/ssrn.7566638"
+      ],
+      "reviewed_on": "2026-12-13",
+      "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/111"
     }
   ]
 }
