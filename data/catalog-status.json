@@ -5742,6 +5742,35 @@
       ],
       "reviewed_on": "2026-12-13",
       "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/111"
+    },
+    {
+      "id": "resource-docket",
+      "name": "Docket",
+      "url": "https://github.com/polestar-tech/docket",
+      "aliases": [
+        "https://github.com/polestar-tech/docket"
+      ],
+      "category": "operations",
+      "status": "active",
+      "location": "extended",
+      "verified_on": "2026-12-16",
+      "scores": {
+        "activity": 2,
+        "documentation": 2,
+        "access": 2,
+        "independent_sources": 2,
+        "category_fit": 2
+      },
+      "scored_on": "2026-12-16",
+      "evidence_urls": [
+        "https://github.com/polestar-tech/docket",
+        "https://polestartechno.com/docket/",
+        "https://marketplace.visualstudio.com/items?itemName=polestar-tech.docket",
+        "https://open-vsx.org/extension/polestar-tech/docket",
+        "https://vsx-pulse.org/Extension/polestar-tech.docket"
+      ],
+      "reviewed_on": "2026-12-16",
+      "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/116"
     }
   ]
 }
