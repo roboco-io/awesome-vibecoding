@@ -5804,6 +5804,35 @@
       ],
       "reviewed_on": "2026-12-20",
       "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/122"
+    },
+    {
+      "id": "resource-opensandbox",
+      "name": "OpenSandbox",
+      "url": "https://github.com/opensandbox-group/OpenSandbox",
+      "aliases": [
+        "https://github.com/opensandbox-group/OpenSandbox"
+      ],
+      "category": "delivery",
+      "status": "active",
+      "location": "extended",
+      "verified_on": "2026-12-20",
+      "scores": {
+        "activity": 2,
+        "documentation": 2,
+        "access": 2,
+        "independent_sources": 2,
+        "category_fit": 2
+      },
+      "scored_on": "2026-12-20",
+      "evidence_urls": [
+        "https://github.com/opensandbox-group/OpenSandbox",
+        "https://github.com/opensandbox-group/OpenSandbox/releases/tag/release-1.3.1",
+        "https://open-sandbox.ai/sdks/mcp",
+        "https://open-sandbox.ai/",
+        "https://pypi.org/project/opensandbox-mcp/"
+      ],
+      "reviewed_on": "2026-12-20",
+      "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/124"
     }
   ]
 }
