@@ -5771,6 +5771,39 @@
       ],
       "reviewed_on": "2026-12-16",
       "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/116"
+    },
+    {
+      "id": "resource-superdiffs",
+      "name": "SuperDiffs",
+      "url": "https://www.superdiffs.com/",
+      "aliases": [
+        "https://www.superdiffs.com/"
+      ],
+      "category": "quality",
+      "status": "active",
+      "location": "extended",
+      "verified_on": "2026-12-20",
+      "scores": {
+        "activity": 2,
+        "documentation": 2,
+        "access": 2,
+        "independent_sources": 2,
+        "category_fit": 2
+      },
+      "scored_on": "2026-12-20",
+      "evidence_urls": [
+        "https://www.superdiffs.com/",
+        "https://www.superdiffs.com/docs",
+        "https://github.com/devshekhawat/ML/pull/1",
+        "https://github.com/apps/superdiffs",
+        "https://www.superdiffs.com/about",
+        "https://www.superdiffs.com/pricing",
+        "https://www.superdiffs.com/trust",
+        "https://aitoolscoop.com/tool/superdiffs/",
+        "https://tools.launchllama.co/products/superdiffs"
+      ],
+      "reviewed_on": "2026-12-20",
+      "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/122"
     }
   ]
 }
