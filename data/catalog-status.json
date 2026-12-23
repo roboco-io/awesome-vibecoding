@@ -5893,6 +5893,37 @@
       ],
       "reviewed_on": "2026-12-22",
       "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/128"
+    },
+    {
+      "id": "resource-cadence",
+      "name": "Cadence",
+      "url": "https://www.cadencevoice.ai",
+      "aliases": [
+        "https://www.cadencevoice.ai"
+      ],
+      "category": "operations",
+      "status": "active",
+      "location": "extended",
+      "verified_on": "2026-12-23",
+      "scores": {
+        "activity": 2,
+        "documentation": 2,
+        "access": 2,
+        "independent_sources": 1,
+        "category_fit": 2
+      },
+      "scored_on": "2026-12-23",
+      "evidence_urls": [
+        "https://www.cadencevoice.ai",
+        "https://www.cadencevoice.ai/docs/introduction",
+        "https://www.cadencevoice.ai/docs/installation",
+        "https://www.cadencevoice.ai/pricing",
+        "https://www.cadencevoice.ai/faq",
+        "https://github.com/MaxPrehoda/cadence-landing/releases",
+        "https://github.com/MaxPrehoda/cadence-landing/commit/850bd64ae6b59b56849f14225b8ab94c7226e657"
+      ],
+      "reviewed_on": "2026-12-23",
+      "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/132"
     }
   ]
 }
