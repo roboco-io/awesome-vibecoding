@@ -5953,6 +5953,35 @@
       ],
       "reviewed_on": "2026-12-25",
       "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/136"
+    },
+    {
+      "id": "resource-iq-son-coder",
+      "name": "IQ Son Coder",
+      "url": "https://coder.iqson.ai",
+      "aliases": [
+        "https://coder.iqson.ai"
+      ],
+      "category": "code",
+      "status": "active",
+      "location": "extended",
+      "verified_on": "2026-12-25",
+      "scores": {
+        "activity": 2,
+        "documentation": 1,
+        "access": 1,
+        "independent_sources": 2,
+        "category_fit": 2
+      },
+      "scored_on": "2026-12-25",
+      "evidence_urls": [
+        "https://github.com/iqsonai/iqson-coder",
+        "https://www.npmjs.com/package/iqson-coder",
+        "https://marketplace.visualstudio.com/items?itemName=iqson.iqson-coder",
+        "https://github.com/iqsonai",
+        "https://huggingface.co/iqsonai"
+      ],
+      "reviewed_on": "2026-12-25",
+      "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/139"
     }
   ]
 }
