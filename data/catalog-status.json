@@ -5924,6 +5924,35 @@
       ],
       "reviewed_on": "2026-12-23",
       "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/132"
+    },
+    {
+      "id": "resource-firebase-studio-project-check",
+      "name": "Firebase Studio project check",
+      "url": "https://traqxsoftware.com/firebase-studio-shutdown",
+      "aliases": [
+        "https://traqxsoftware.com/firebase-studio-shutdown"
+      ],
+      "category": "quality",
+      "status": "active",
+      "location": "extended",
+      "verified_on": "2026-12-25",
+      "scores": {
+        "activity": 2,
+        "documentation": 2,
+        "access": 2,
+        "independent_sources": 2,
+        "category_fit": 2
+      },
+      "scored_on": "2026-12-25",
+      "evidence_urls": [
+        "https://traqxsoftware.com/firebase-studio-shutdown",
+        "https://github.com/traqx-factory/studio-project-check",
+        "https://firebase.google.com/docs/studio/migrating-project",
+        "https://antigravity.google/docs/firebase-studio-migration/",
+        "https://firebase.google.com/support/release-notes/firebase-studio"
+      ],
+      "reviewed_on": "2026-12-25",
+      "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/136"
     }
   ]
 }
