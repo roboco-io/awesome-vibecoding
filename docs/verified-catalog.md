@@ -98,6 +98,7 @@
 
 | Resource | When to use it | Access / scope | Verified |
 |---|---|---|---|
+| <a id="resource-ai-generated-code-security-statistics"></a>[**AI-generated code security statistics**](https://newwavedevs.com/blog/ai-generated-code-security-statistics/) · Reference | Decide how much review and scanning AI-written code needs: 31 sourced 2024–2026 figures on security pass rates by model and language, invented packages, code quality, developer trust and review load, each with its sample, limits and original study link | Free to read, no signup; GitHub CSV dataset CC BY 4.0; some rows are vendor research and are marked; publisher is an IT staff-augmentation company | [2026-12-26](https://github.com/roboco-io/awesome-vibecoding/issues/140) |
 | <a id="resource-bito-ai"></a>[**Bito**](https://bito.ai) | Codebase-aware model routing and AI code review | Check pricing | [2026-09-18](lifecycle-review-2026-09-18.md#resource-bito-ai) |
 | <a id="resource-browserbase"></a>[**Browserbase MCP**](https://docs.browserbase.com/integrations/mcp/introduction) · MCP | Hosted browser automation through Browserbase and Stagehand | Check pricing | [2026-09-18](lifecycle-review-2026-09-18.md#resource-browserbase) |
 | <a id="resource-factory"></a>[**Factory**](https://factory.com/) | Droid agents for planning, implementing, reviewing and validating software changes | Check pricing | [2026-09-18](lifecycle-review-2026-09-18.md#resource-factory) |
