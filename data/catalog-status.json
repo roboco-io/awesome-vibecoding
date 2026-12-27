@@ -6036,6 +6036,35 @@
       ],
       "reviewed_on": "2026-12-27",
       "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/142"
+    },
+    {
+      "id": "resource-plex-ai",
+      "name": "Plex AI",
+      "url": "https://github.com/pnetcloud/plex-ai",
+      "aliases": [
+        "https://github.com/pnetcloud/plex-ai"
+      ],
+      "category": "operations",
+      "status": "active",
+      "location": "extended",
+      "verified_on": "2026-12-27",
+      "scores": {
+        "activity": 2,
+        "documentation": 2,
+        "access": 2,
+        "independent_sources": 2,
+        "category_fit": 2
+      },
+      "scored_on": "2026-12-27",
+      "evidence_urls": [
+        "https://github.com/pnetcloud/plex-ai",
+        "https://pnet.cloud/projects/plex-ai",
+        "https://github.com/pnetcloud/plex-ai/releases",
+        "https://skillsdepository.com/skills/gh-pnetcloud-plex-ai/",
+        "https://skillget.dev/listings/pnetcloud-plex-ai"
+      ],
+      "reviewed_on": "2026-12-27",
+      "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/143"
     }
   ]
 }
