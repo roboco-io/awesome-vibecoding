@@ -1,0 +1,87 @@
+name: Reassess open submissions
+on:
+  workflow_dispatch:
+    inputs:
+      numbers:
+        description: JSON array of open issue numbers (up to 100)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  issues: read
+
+jobs:
+  select:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      numbers: ${{ steps.validate.outputs.numbers }}
+    steps:
+      - id: validate
+        env:
+          NUMBERS: ${{ inputs.numbers }}
+        run: |
+          numbers=$(jq -ce -s 'select(length == 1) | .[0] | select(type == "array" and length > 0 and length <= 100 and all(.[]; type == "number" and . > 0 and . == floor)) | unique' <<< "$NUMBERS")
+          echo "numbers=$numbers" >> "$GITHUB_OUTPUT"
+
+  review:
+    needs: select
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        number: ${{ fromJSON(needs.select.outputs.numbers) }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Load current submission and submitter replies
+        id: issue
+        uses: actions/github-script@v9
+        env:
+          NUMBER: ${{ matrix.number }}
+        with:
+          script: |
+            const params = { ...context.repo, issue_number: Number(process.env.NUMBER) };
+            const { data } = await github.rest.issues.get(params);
+            if (data.pull_request || data.state !== 'open') throw Error('Expected an open issue');
+            const comments = await github.paginate(github.rest.issues.listComments, { ...params, per_page: 100 });
+            const followup = comments.filter(c => c.user?.id === data.user.id && c.body && !c.body.startsWith('/'))
+              .map(c => c.body).join('\n');
+            if (followup.length > 10000) throw Error('Review long follow-up manually');
+            core.setOutput('title', data.title);
+            core.setOutput('body', data.body || '');
+            core.setOutput('followup', followup);
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Assess in disposable checkout
+        id: pi
+        env:
+          AI_PROVIDER: ${{ vars.AI_PROVIDER || 'deepseek' }}
+          AI_MODEL: ${{ vars.AI_MODEL }}
+          AI_BASE_URL: ${{ vars.AI_BASE_URL }}
+          AI_MAX_TURNS: ${{ vars.AI_MAX_TURNS }}
+          AI_MAX_TOKENS: ${{ vars.AI_MAX_TOKENS }}
+          AI_TIMEOUT_SECONDS: ${{ vars.AI_TIMEOUT_SECONDS }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          KIMI_API_KEY: ${{ secrets.KIMI_API_KEY }}
+          DASHSCOPE_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
+          EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
+          ISSUE_NUMBER: ${{ matrix.number }}
+          ISSUE_TITLE: ${{ steps.issue.outputs.title }}
+          ISSUE_BODY: ${{ steps.issue.outputs.body }}
+          FOLLOWUP_COMMENT: ${{ steps.issue.outputs.followup }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/auto-process-issue.mjs
+      - name: Summarize decision
+        env:
+          NUMBER: ${{ matrix.number }}
+          RESULT: ${{ steps.pi.outputs.result }}
+          REASON: ${{ steps.pi.outputs.manual_reason }}
+        run: |
+          printf 'Issue #%s — %s %s\n' "$NUMBER" "$RESULT" "$REASON" >> "$GITHUB_STEP_SUMMARY"

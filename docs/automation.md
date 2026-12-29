@@ -95,7 +95,7 @@ The runner checks the current change's URL additions rather than assuming all hi
 
 ## Issue registration policy
 
-Issue runs follow the [curation policy](curation-policy.md): a request that passes the seven checks goes to the README when the category has room, replaces a README row by a disqualification or a superior-resource path, or is registered in `docs/verified-catalog.md`. The application checks the structured result in code (score totals, the 90-day protection period, observed evidence URLs, and the destination documents), then updates the three READMEs, the destination document, and `data/catalog-status.json` in one commit. A `manualReason` result (`security_sensitive`, `directory_or_affiliate`, `ambiguous_replacement`, `conflicting_evidence`) leaves the issue open with the `needs-review` label. The security gate skips its signal-word check only for resource URLs on the `verifiedVendors` list in `data/registration-policy.json`. A maintainer `/approve` waives those reasons, so the retry must place or reject the resource.
+Issue runs follow the [curation policy](curation-policy.md): a request that passes the seven checks goes to the README when the category has room, replaces a README row by a disqualification or a superior-resource path, or is registered in `docs/verified-catalog.md`. The application checks the structured result in code (score totals, the 90-day protection period, observed evidence URLs, and the destination documents), then updates the three READMEs, the destination document, and `data/catalog-status.json` in one commit. A `manualReason` result (`security_sensitive`, `directory_or_affiliate`, `ambiguous_replacement`, `conflicting_evidence`) leaves the issue open with the `needs-review` label. Verified vendors bypass the keyword check. Other submissions with matches need fetched primary evidence and only incidental matches under the [security policy](curation-policy.md). A maintainer `/approve` cannot waive audit evidence for third-party credential custody.
 
 ### Live evidence and submitter follow-up
 
@@ -155,3 +155,18 @@ Do not rerun a failed workflow blindly after a partial GitHub-side failure. Insp
 `data/catalog-status.json` is the source-backed identity/status snapshot from the current lifecycle review. `lookup_resource` exposes matches to Pi without allowing the model to edit the registry. The application blocks known exclusions, aliases and already-reviewed extended resources from being rediscovered as new additions. It also enforces task-specific shortlist limits from `scripts/lib/categories.mjs`.
 
 Before adding, weekly research checks existing entries for new-user restrictions, retirement notices and identity changes. Confirmed contradictions are returned as uncertain, with a structured Assessment log; publication stops for an editorial review. The runner does not yet autonomously remove entries or regenerate the extended/history documents. Update those records together when conducting a new lifecycle review.
+
+### Review queue
+
+The daily Review queue report runs at 00:17 UTC or by manual dispatch. Its Actions summary lists up to 1,000 open issues by review state. It only reads issues. It cannot post, retry, or approve submissions. Check missing responses and follow-ups first.
+
+Run the same comparison locally with Node 24.14 or later.
+
+```sh
+gh issue list --limit 1000 --json number,title,body,author,comments > /tmp/issue-queue.json
+node scripts/review-queue.mjs /tmp/issue-queue.json
+```
+
+Optionally pass a second JSON file keyed by issue number, then by exact source URL, with the reviewed page text as each value. The report never fetches submitted URLs. It checks the latest automation comment against the current issue, submitter replies and supplied snapshots. An unresolved match keeps the hold. Missing original matches require refreshed evidence. A candidate still needs a full review of permissions, quality and independent evidence. Current snapshots can differ from historical excerpts.
+
+For a fresh AI assessment, manually dispatch **Reassess open submissions** on main with a JSON array of up to 100 issue numbers. Each job uses the configured AI and search services in a disposable checkout with read-only repository permissions. It includes submitter replies and applies the ordinary security checks. Read the job summaries and assessment logs before taking action. The run cannot publish edits, comment or close issues. The normal processing workflow still checks URL availability and duplicates before publication.

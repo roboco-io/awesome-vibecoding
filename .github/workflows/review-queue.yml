@@ -1,0 +1,27 @@
+name: Review queue report
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 0 * * *'
+
+permissions:
+  contents: read
+  issues: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24.14.0'
+      - name: Read open issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue list --repo "$GITHUB_REPOSITORY" --limit 1000 --json number,title,body,author,comments > "$RUNNER_TEMP/issues.json"
+      - name: Summarize pending reviews
+        run: node scripts/review-queue.mjs "$RUNNER_TEMP/issues.json" >> "$GITHUB_STEP_SUMMARY"

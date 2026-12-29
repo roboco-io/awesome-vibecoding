@@ -185,3 +185,37 @@ test("a submitter reply to a held issue triggers a capped re-review through env 
   assert.doesNotMatch(job.steps.map(step => step.run || "").join("\n"), /github\.event\.comment\.body/);
   assert.equal((await workflow("issue-approval")).jobs["handle-approve"].steps.find(step => step.id === "pi").env.GITHUB_TOKEN, "${{ github.token }}");
 });
+
+test("review queue reports are read-only and never infer omitted evidence", async () => {
+  const data = await workflow("review-queue");
+  assert.deepEqual(data.permissions, { contents: "read", issues: "read" });
+  const { reviewQueueItem } = await import("./review-queue.mjs");
+  const policy = { securitySignals: ["api key", "credential", "vault"] };
+  const url = "https://example.org/";
+  const issue = { title: "Example", body: url + "\nNo API key required.", comments: [] };
+  assert.equal(reviewQueueItem(issue, policy), "Missing automation response");
+  issue.comments.push({ author: { login: "github-actions" }, body: [
+    "## 🤔 Needs maintainer review — Security-sensitive third-party tool",
+    "| Security signal | Found in |", "|---|---|", "| api key | issue |", `| credential | ${url} |`,
+  ].join("\n") });
+  assert.equal(reviewQueueItem(issue, policy), "Needs source refresh");
+  assert.equal(reviewQueueItem(issue, policy, { [url]: "Intro" }), "Needs source refresh");
+  assert.equal(reviewQueueItem(issue, policy, { [url]: "Checks wildcard CORS with credentials." }), "Reassess incidental matches");
+  assert.equal(reviewQueueItem(issue, policy, { [url]: "Checks wildcard CORS with credentials. Hosted vault." }), "Unresolved signal");
+  issue.comments.push({ author: { login: "submitter" }, body: "Correction" });
+  assert.equal(reviewQueueItem(issue, policy), "Follow-up pending");
+});
+
+test("bulk reassessment isolates open issues and uses the unapproved path", async () => {
+  const data = await workflow("reassess");
+  assert.deepEqual(Object.keys(data.on), ["workflow_dispatch"]);
+  assert.deepEqual(data.permissions, { contents: "read", issues: "read" });
+  assert.equal(data.jobs.select.if, "github.ref == 'refs/heads/main'");
+  const { steps } = data.jobs.review;
+  assert.equal(steps[0].with["persist-credentials"], false);
+  const load = steps.find(step => step.id === "issue").with.script;
+  assert.match(load, /data.pull_request .*data.state !== 'open'/);
+  assert.match(load, /c.user\?\.id === data.user.id/);
+  assert.equal(steps.find(step => step.id === "pi").run, "node scripts/auto-process-issue.mjs");
+  assert.doesNotMatch(JSON.stringify(steps), /git push|issue-approval|createComment/);
+});
