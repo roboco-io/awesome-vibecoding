@@ -89,6 +89,7 @@ jobs:
             const followup = comments.filter(c => c.user?.id === data.user.id && c.body && !c.body.startsWith('/'))
               .map(c => c.body).join('\n');
             if (followup.length > 10000) throw Error('Review long follow-up manually');
+            core.setOutput('held', String(data.labels.some(l => l.name === 'needs-review')));
             core.setOutput('title', data.title);
             core.setOutput('body', data.body || '');
             core.setOutput('followup', followup);
@@ -107,12 +108,14 @@ jobs:
           DASHSCOPE_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
           EXA_API_KEY: ${{ secrets.EXA_API_KEY }}
           ISSUE_NUMBER: ${{ matrix.number }}
+          HELD_REVIEW: ${{ steps.issue.outputs.held }}
           ISSUE_TITLE: ${{ steps.issue.outputs.title }}
           ISSUE_BODY: ${{ steps.issue.outputs.body }}
           FOLLOWUP_COMMENT: ${{ steps.issue.outputs.followup }}
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/auto-process-issue.mjs
       - name: Summarize decision
+        if: steps.issue.outputs.held != 'true'
         env:
           NUMBER: ${{ matrix.number }}
           RESULT: ${{ steps.pi.outputs.result }}

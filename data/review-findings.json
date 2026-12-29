@@ -1,0 +1,12 @@
+[
+  {"issue":55,"risk":"storesThirdPartyCredentials","source":"https://docs.aident.ai/loadout/vault-and-audit","finding":"The hosted vault holds connected account credentials."},
+  {"issue":62,"risk":"executesRemoteCommands","source":"https://github.com/orbi-build/orbi","finding":"An issue label dispatches jobs on a self-hosted machine."},
+  {"issue":66,"risk":"relaysCredentials","source":"https://spoe.ai/privacy","finding":"A user-provided key travels through the service to the model provider, even without retention."},
+  {"issue":81,"risk":"storesThirdPartyCredentials","source":"https://cloudalterego.cafeboon.com/trust.html","finding":"The connector retains encrypted cloud storage provider tokens."},
+  {"issue":94,"risk":"storesThirdPartyCredentials","source":"https://docs.sandscale.dev/concepts/vault","finding":"A hosted vault stores secrets for injection into workloads."},
+  {"issue":99,"risk":"relaysCredentials","source":"https://www.openmel.dev/security","finding":"Provider keys accompany requests through the relay."},
+  {"issue":100,"risk":"storesThirdPartyCredentials","source":"https://docs.medo.dev/securing-your-app/03-keys-and-data-safety.html","finding":"Backend secrets for external providers are stored per app."},
+  {"issue":110,"risk":"executesRemoteCommands","source":"https://super-agent.team/","finding":"A remote client can control a running local agent."},
+  {"issue":121,"risk":"executesRemoteCommands","source":"https://github.com/seeyaSisyphus/cyberslots","finding":"A paired mobile client can start sessions on the desktop through a relay."},
+  {"issue":137,"risk":"storesThirdPartyCredentials","source":"https://sekrd.com/privacy","finding":"Paid plans retain database access details for repeat scans."}
+]

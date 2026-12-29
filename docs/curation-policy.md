@@ -100,3 +100,20 @@ Search results can be stale cached copies. When sources disagree on a fact that 
 ### Repeated reviews
 
 Before processing an issue, the workflow checks previous security flag tables posted by the GitHub Actions bot. Any earlier positive risk flag keeps the issue in manual review even when a new scan misses it. Approval can waive payment or remote execution review. Previously recorded third-party credential storage or relay still requires the corresponding flag and audit evidence. A failure to read the review history stops publication.
+
+## Second review for held submissions
+
+The read-only reassessment workflow routes open issues labeled `needs-review` to a separate fact collection step. The model records evidence, seven checks, four permission flags, editorial context and a next action. The application evaluates them in order. No recommendation grants approval or closes an issue.
+
+| Priority | Result | Required follow-up |
+|---|---|---|
+| 1 | `audit_required` | For hosted third-party secret storage or relay, verify an accepted independent audit, auditor and scope before approval. Non-retention alone does not resolve relay. |
+| 2 | `permission_review` | For remote commands, payments on behalf of others or sensitive permissions, verify the actor, grants, revocation and execution boundary. |
+| 3 | `recommend_decline` | Verify a failed check and primary and independent evidence of retirement, duplication, deception or irrelevance. |
+| 4 | `evidence_required` | Request a specific missing source, clarify conflicts or retry unavailable documentation. Unknowns and access failures never establish rejection. |
+| 5 | `editorial_review` | Review rankings, affiliate disclosures, sponsor influence, unique value or a proposed replacement. |
+| 6 | `recommend_listing` | Verify all seven checks, four negative risk flags, supporting sources and the explanation of detected terms before using the normal approval path. |
+
+The primary URL must have been fetched in this run. Corroboration must be another observed independent search result or a public repository or registry allowed by policy. Verify that it supports the claim. A distinct host alone cannot prove independence. Document incidental words, local processing and first-party sign-in separately. Do not treat a denial in issue text as proof.
+
+[Reviewed risk findings](../data/review-findings.json) tie documented permissions to issues in this repository. They supplement previous bot decisions in both ordinary processing and second review. Recheck each source before changing a finding. Keep past positive flags in force and apply existing approval and audit requirements. Reviewers check material contradictions against live sources. Changed issues return to the daily queue. Maintainers may explicitly rerun unchanged issues when external evidence changes. An old issue never expires by age alone.
