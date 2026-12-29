@@ -6153,6 +6153,94 @@
       ],
       "reviewed_on": "2026-12-29",
       "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/134"
+    },
+    {
+      "id": "resource-archcore",
+      "name": "Archcore",
+      "url": "https://github.com/archcore-ai/archcore",
+      "aliases": [
+        "https://github.com/archcore-ai/archcore"
+      ],
+      "category": "context",
+      "status": "active",
+      "location": "extended",
+      "verified_on": "2026-12-29",
+      "scores": {
+        "activity": 2,
+        "documentation": 2,
+        "access": 2,
+        "independent_sources": 2,
+        "category_fit": 2
+      },
+      "scored_on": "2026-12-29",
+      "evidence_urls": [
+        "https://github.com/archcore-ai/archcore",
+        "https://github.com/archcore-ai/archcore/releases",
+        "https://docs.archcore.ai",
+        "https://archcore.ai/mcp/",
+        "https://followagents.com/en/agents/archcore"
+      ],
+      "reviewed_on": "2026-12-29",
+      "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/109"
+    },
+    {
+      "id": "resource-claude-100",
+      "name": "Claude 100",
+      "url": "https://github.com/lsszz2100/Claude_100",
+      "aliases": [
+        "https://github.com/lsszz2100/Claude_100"
+      ],
+      "category": "learning",
+      "status": "active",
+      "location": "extended",
+      "verified_on": "2026-12-29",
+      "scores": {
+        "activity": 2,
+        "access": 2,
+        "category_fit": 2,
+        "documentation": 2,
+        "independent_sources": 2
+      },
+      "scored_on": "2026-12-29",
+      "evidence_urls": [
+        "https://github.com/lsszz2100/Claude_100",
+        "https://wikidocs.net/book/19729",
+        "https://myoungsoo7.github.io/2026/09/22/claude-100-korean-claude-code-guide/",
+        "https://myoungsoo7.github.io/2026/12/13/wikidocs-8-books/",
+        "https://onestory.co.kr/detail/H050603032"
+      ],
+      "reviewed_on": "2026-12-29",
+      "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/133"
+    },
+    {
+      "id": "resource-quotemem",
+      "name": "QuoteMem",
+      "url": "https://github.com/QuoteMem/QuoteMem",
+      "aliases": [
+        "https://github.com/QuoteMem/QuoteMem"
+      ],
+      "category": "context",
+      "status": "active",
+      "location": "extended",
+      "verified_on": "2026-12-29",
+      "scores": {
+        "activity": 2,
+        "documentation": 2,
+        "access": 2,
+        "independent_sources": 2,
+        "category_fit": 2
+      },
+      "scored_on": "2026-12-29",
+      "evidence_urls": [
+        "https://github.com/QuoteMem/QuoteMem",
+        "https://github.com/QuoteMem/QuoteMem/blob/main/docs/agents.md",
+        "https://github.com/QuoteMem/QuoteMem/tree/main/integrations/claude-code",
+        "https://quotemem.github.io/QuoteMem/",
+        "https://www.npmjs.com/package/quotemem",
+        "https://github.com/QuoteMem/QuoteMem/blob/main/docs/README.md"
+      ],
+      "reviewed_on": "2026-12-29",
+      "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/146"
     }
   ]
 }
