@@ -70,6 +70,8 @@ jobs:
       - name: Checkout repository
         if: steps.followup.outputs.proceed != 'false'
         uses: actions/checkout@v6
+        with:
+          ref: main
 
       - name: Validate URL
         id: validate

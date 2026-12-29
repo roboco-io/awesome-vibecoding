@@ -71,6 +71,8 @@ test("all automation entrypoints use registered organization secrets and preserv
     assert.equal(data.concurrency.queue, "max");
     assert.equal(data.concurrency["cancel-in-progress"], false);
     const steps = Object.values(data.jobs).flatMap(job => job.steps);
+    // A queued run's event SHA can predate the prior run's catalog commit.
+    assert.equal(steps.find(step => step.uses?.startsWith("actions/checkout@")).with.ref, "main");
     const agent = steps.find(step => /^node scripts\//.test(step.run || ""));
     assert.ok(agent, `${name}: missing agent entrypoint`);
     for (const key of ["DEEPSEEK_API_KEY", "KIMI_API_KEY", "DASHSCOPE_API_KEY", "EXA_API_KEY"]) assert.equal(agent.env[key], `\${{ secrets.${key} }}`);
