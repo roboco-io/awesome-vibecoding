@@ -65,6 +65,15 @@ body:
     validations:
       required: true
 
+  - type: textarea
+    id: permissions
+    attributes:
+      label: Permissions and data handling
+      description: Describe access to other accounts, where secrets are stored or sent, who can initiate commands, and whether the tool moves money for users. Link supporting documentation.
+      placeholder: For learning material with no executable tools, enter "Reading only".
+    validations:
+      required: true
+
   - type: input
     id: lifecycle
     attributes:

@@ -1,5 +1,5 @@
 import { CURATION_CHECKS } from "./curation.mjs";
-import { SECURITY_FLAGS } from "./registration-policy.mjs";
+import { SECURITY_FLAGS, securityRisk } from "./registration-policy.mjs";
 
 export const MANUAL_REASON_LABELS = {
   security_sensitive: "Security-sensitive third-party tool",
@@ -33,6 +33,13 @@ export function formatIssueComment(result, { issueUrl } = {}) {
   const urls = [...new Set([...evidenceUrls, ...(replacement?.evidenceUrls || []), ...(security?.evidenceUrls || [])])];
   if (urls.length) lines.push("**Evidence:**", ...urls.map(url => `- ${url}`), "");
   if (scores) lines.push("| Score item | Score |", "|---|---|", ...Object.entries(scores).map(([item, score]) => `| ${cell(item)} | ${cell(score)} |`), `| **Total** | **${total(scores)}** |`, "");
+  if (security || securitySignals.length || result.manualReason === "security_sensitive") {
+    lines.push(`**Security risk:** ${securityRisk(security, securitySignals)}`, "");
+    for (const { signal, source, context } of securitySignals) {
+      if (context) lines.push(`- ${cell(signal)} in ${cell(source)} — ${context}`);
+    }
+    lines.push("");
+  }
   if (security) lines.push("| Security flag | Value |", "|---|---|", ...[...SECURITY_FLAGS, "officialVendor"].map(flag => `| ${flag} | ${security[flag] === true ? "yes" : security[flag] === false ? "no" : "—"} |`), ...(security.audit ? [`| audit | ${cell(security.audit.standard)} by ${cell(security.audit.auditor)} |`, `| audit evidence | ${cell(security.audit.evidenceUrl)} |`] : []), "");
   if (securitySignals.length) lines.push("| Security signal | Found in |", "|---|---|", ...securitySignals.map(({ signal, source }) => `| ${cell(signal)} | ${cell(source)} |`), "");
   if (status === "processed" && issueUrl) lines.push(`The Verified date of the new entry links to this issue: ${issueUrl}`, "");

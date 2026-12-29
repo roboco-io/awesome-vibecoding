@@ -52,18 +52,44 @@ export function isVerifiedVendor(url, verifiedVendors = []) {
 
 const escapeRegex = value => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-// A signal matches as a whole word: not inside a longer word, with an optional plural and optional space, hyphen or underscore between its words.
+// Only downgrade a source when EVERY occurrence has an explicit, narrow context.
+// Never return snippets from untrusted pages: they can contain secrets or mentions.
+function incidentalContext(signal, text, match, learning) {
+  const before = text.slice(Math.max(0, match.index - 100), match.index);
+  const after = text.slice(match.index + match[0].length, match.index + match[0].length + 100);
+  if (signal === "api key" && /\bno (?:model[ /]|(?:(?:packages?|account|model|subscription),? ){1,4}or )?$/i.test(before)
+      && /^(?: (?:is |are )?(?:needed|required)\b|[.)](?=\s|$))/i.test(after)) return "key not required";
+  if (signal === "credential" && /\bwildcard CORS with $/i.test(before)
+      && /^[.,)]/.test(after)) return "CORS configuration";
+  if (signal === "oauth" && learning && /\b\d{1,4}[. -] *$/i.test(before)
+      && /^(?:와|과| and| &)[ -](?:인증|authentication|security)/i.test(after)) return "numbered lesson";
+}
+
 export function findSecuritySignals(signals, sources) {
   const found = [];
+  const category = sources.find(item => item.source === "issue")?.text.match(/^### Category\s+([^\r\n]+)/m);
+  const learning = category?.[1].trim() === "Learn & Practice";
   for (const signal of signals) {
-    const pattern = new RegExp(`(?<![a-z0-9])${signal.split(/\s+/).map(escapeRegex).join("[\\s_-]?")}(?:e?s)?(?![a-z])`, "i");
-    for (const { source, text } of sources) if (pattern.test(text)) found.push({ signal, source });
+    const pattern = new RegExp(`(?<![a-z0-9])${signal.split(/\s+/).map(escapeRegex).join("[\\s_-]?")}(?:e?s)?(?![a-z])`, "ig");
+    for (const { source, text } of sources) {
+      let finding;
+      for (const match of text.matchAll(pattern)) {
+        const context = incidentalContext(signal, text, match, learning);
+        finding = context ? { signal, source, context } : { signal, source };
+        if (!context) break;
+      }
+      if (finding) found.push(finding);
+    }
   }
   return found;
 }
 
-// Risk flags concern services other than the vendor's own, so they hold even verified vendors; signal words hold any tool whose resource URL is not on the verified vendor list. The model's officialVendor flag is informational only.
-// In approved runs, credential custody (storing or relaying third-party credentials) is the one flag the maintainer's /approve does not waive: it needs an observed audit with an accepted standard.
+export function securityRisk(security, findings) {
+  if (SECURITY_FLAGS.some(flag => security?.[flag] === true)) return "High";
+  if (findings.some(item => !item.context)) return "Medium";
+  return SECURITY_FLAGS.every(flag => security?.[flag] === false) ? "Low" : "Unknown";
+}
+
 export function checkSecurity(security, { signals, vendors = [], resourceUrl, approved, observedUrls, sources = [], acceptedAuditStandards = [] }) {
   const { evidenceUrls } = security || {};
   if (![...SECURITY_FLAGS, "officialVendor"].every(flag => typeof security?.[flag] === "boolean") || !Array.isArray(evidenceUrls) || !evidenceUrls.length || evidenceUrls.length > 5 || evidenceUrls.some(url => typeof url !== "string")) {
@@ -79,5 +105,8 @@ export function checkSecurity(security, { signals, vendors = [], resourceUrl, ap
   if (SECURITY_FLAGS.some(flag => security[flag])) throw new Error("Security-sensitive third-party tool; submit uncertain with manualReason security_sensitive");
   if (isVerifiedVendor(resourceUrl, vendors)) return;
   const matched = findSecuritySignals(signals, sources);
-  if (matched.length) throw new Error(`Security signals found (${matched.map(({ signal, source }) => `${signal} in ${source}`).join(", ")}); submit uncertain with manualReason security_sensitive unless the resource URL is a verified vendor`);
+  // Search hits or submitter claims alone cannot clear a signal.
+  const primary = sources.some(({ source, text }) => source !== "issue" && source === resourceUrl
+    && evidenceUrls.includes(source) && text.trim());
+  if (matched.length && (!primary || matched.some(item => !item.context))) throw new Error(`Security signals found (${matched.map(({ signal, source }) => `${signal} in ${source}`).join(", ")}); submit uncertain with manualReason security_sensitive unless the resource URL is a verified vendor`);
 }

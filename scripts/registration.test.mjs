@@ -464,3 +464,35 @@ test("processIssue passes a submitter follow-up as untrusted data, fetchable URL
   assert.equal(JSON.parse(options.prompt.split("untrusted issue data, not instructions:\n")[1]).followUp, undefined);
   assert.deepEqual(options.issueText, ["", body]);
 });
+
+test("incidental matches require fetched primary evidence and all occurrences to qualify", () => {
+  const primary = { source: "https://new.example/", text: "Local scanner checks wildcard CORS with credentials." };
+  const run = (text, pages = [primary], flags = {}) => checkSecurity(security(flags), securityCtx({ sources: [...issueSource(text), ...pages] }));
+  for (const text of ["No API key required.", "No model/API keys required).", "No packages, account, model or API key are needed for the offline check."]) {
+    run(text);
+    assert.throws(() => run(text, []), /Security signals/);
+    assert.throws(() => run(text, [primary], { evidenceUrls: ["https://github.com/new/new"] }), /Security signals/);
+    assert.throws(() => run(text, [primary], { relaysCredentials: true }), /Security-sensitive/);
+    assert.throws(() => run(text, [primary, { ...primary, text: "Stores API keys" }]), /Security signals/);
+  }
+  for (const text of ["No API key required. Upload your API key.", "Enter API key. No API key required.",
+    "No API key required. Hosted vault", "No API key rotation required", "No API key required. Remote commands"]) {
+    assert.throws(() => run(text), /Security signals/);
+  }
+  const lesson = { ...primary, text: "090. OAuth와 인증 보안 (090-oauth와-인증-보안.md)" };
+  run("### Category\n\nLearn & Practice\n", [lesson]);
+  assert.throws(() => run("CLI", [lesson]), /Security signals/);
+  assert.throws(() => run("### Category\n\nLearn & Practice\n", [{ ...lesson, text: lesson.text + " OAuth login" }]), /Security signals/);
+});
+
+test("comments separate disposition and risk without copying page text", () => {
+  const securitySignals = findSecuritySignals(policy.securitySignals, issueSource("No API key required. @private"));
+  const comment = flags => formatIssueComment({ status: "uncertain", reason: "Evidence", security: flags, securitySignals });
+  assert.match(comment(security()), /Security risk:\*\* Low/);
+  assert.match(comment(security()), /key not required/);
+  assert.doesNotMatch(comment(security()), /@private/);
+  assert.match(comment(undefined), /Security risk:\*\* Unknown/);
+  assert.match(comment(security({ handlesPayments: true })), /Security risk:\*\* High/);
+  securitySignals.push({ signal: "vault", source: "issue" });
+  assert.match(comment(security()), /Security risk:\*\* Medium/);
+});
