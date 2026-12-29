@@ -6385,6 +6385,36 @@
       ],
       "reviewed_on": "2026-12-29",
       "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/147"
+    },
+    {
+      "id": "resource-nexusbro",
+      "name": "NexusBro",
+      "url": "https://nexusbro.com/",
+      "aliases": [
+        "https://nexusbro.com/"
+      ],
+      "category": "quality",
+      "status": "active",
+      "location": "extended",
+      "verified_on": "2026-12-29",
+      "scores": {
+        "activity": 2,
+        "documentation": 2,
+        "access": 2,
+        "independent_sources": 2,
+        "category_fit": 2
+      },
+      "scored_on": "2026-12-29",
+      "evidence_urls": [
+        "https://nexusbro.com/",
+        "https://nexusbro.com/connect",
+        "https://registry.modelcontextprotocol.io/v0/servers?search=nexusbro",
+        "https://github.com/nexusbro-com/nexusbro-mcp",
+        "https://mcpi.app/servers/nexusbro-website-audit",
+        "https://botpolis.ai/mcp-servers/com.nexusbro/website-audit"
+      ],
+      "reviewed_on": "2026-12-29",
+      "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/144"
     }
   ]
 }
