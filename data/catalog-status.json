@@ -6534,6 +6534,36 @@
       ],
       "reviewed_on": "2026-12-29",
       "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/129"
+    },
+    {
+      "id": "resource-web-fundamentals-for-vibe-coders",
+      "name": "Web Fundamentals for Vibe Coders",
+      "url": "https://programmingvalley.com/book/web-fundamentals-for-vibe-coders/",
+      "aliases": [
+        "https://programmingvalley.com/book/web-fundamentals-for-vibe-coders/"
+      ],
+      "category": "learning",
+      "status": "active",
+      "location": "extended",
+      "verified_on": "2026-12-29",
+      "scores": {
+        "activity": 2,
+        "documentation": 2,
+        "access": 2,
+        "independent_sources": 1,
+        "category_fit": 2
+      },
+      "scored_on": "2026-12-29",
+      "evidence_urls": [
+        "https://programmingvalley.com/book/web-fundamentals-for-vibe-coders/",
+        "https://programmingvalley.com/wp-content/uploads/2026/12/web-fundamentals-for-vibe-coders-2027.pdf",
+        "https://github.com/amrelarabi/web-fundamentals-for-vibe-coders-code",
+        "https://github.com/EbookFoundation/free-programming-books/pull/13775",
+        "https://github.com/taskade/awesome-vibe-coding/pull/256",
+        "https://www.linkedin.com/posts/programmingvalley_vibecoding-webdevelopment-aicoding-activity-7536579493113794560-dUD2"
+      ],
+      "reviewed_on": "2026-12-29",
+      "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/107"
     }
   ]
 }
