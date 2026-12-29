@@ -6474,6 +6474,37 @@
       ],
       "reviewed_on": "2026-12-29",
       "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/95"
+    },
+    {
+      "id": "resource-12happy-mcp",
+      "name": "12happy MCP server",
+      "url": "https://www.12hpy.com/mcp?utm_source=awesome-vibecoding&utm_medium=listing",
+      "aliases": [
+        "https://www.12hpy.com/mcp?utm_source=awesome-vibecoding&utm_medium=listing"
+      ],
+      "category": "delivery",
+      "status": "active",
+      "location": "extended",
+      "verified_on": "2026-12-29",
+      "scores": {
+        "activity": 2,
+        "documentation": 2,
+        "access": 2,
+        "independent_sources": 2,
+        "category_fit": 1
+      },
+      "scored_on": "2026-12-29",
+      "evidence_urls": [
+        "https://www.12hpy.com/mcp",
+        "https://github.com/12happyhq/12happy-mcp",
+        "https://www.npmjs.com/package/12happy-mcp",
+        "https://www.12hpy.com/pricing",
+        "https://www.12hpy.com/integrations",
+        "https://www.12hpy.com/free-uptime-monitoring",
+        "https://www.g2.com/products/12happy/reviews"
+      ],
+      "reviewed_on": "2026-12-29",
+      "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/103"
     }
   ]
 }
