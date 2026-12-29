@@ -1,4 +1,5 @@
 import { Type } from "typebox";
+import { normalizeResourceUrl } from "./catalog-status.mjs";
 import { CURATION_CHECKS } from "./curation.mjs";
 import { SECURITY_FLAGS, isIndependentHost, isIndependentSource } from "./registration-policy.mjs";
 
@@ -28,7 +29,7 @@ export function decideReview(facts, { requiredUrl, searched, fetched, priorRisks
   const flags = SECURITY_FLAGS.filter(key => priorRisks.includes(key) || risks[key] === "yes");
   const gaps = [];
   if (primary !== requiredUrl || !publicLink(primary) || !fetched.has(primary)) gaps.push("primary");
-  if (!publicLink(independent) || independent.split("#")[0] === requiredUrl.split("#")[0]
+  if (!publicLink(independent) || normalizeResourceUrl(independent) === normalizeResourceUrl(requiredUrl)
     || !((searched.has(independent) && isIndependentSource(independent, requiredUrl, policy))
       || (fetched.has(independent) && isIndependentHost(independent, policy)))) gaps.push("independent");
   for (const key of CURATION_CHECKS) if (checks[key] !== "yes") gaps.push(key);

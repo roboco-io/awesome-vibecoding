@@ -53,3 +53,21 @@ test("held submissions produce only a report, with escaped untrusted text", asyn
   assert.doesNotMatch(reviewSummary("66", result), /<img>/);
   await assert.rejects(processIssue({ env, approved: true, run }), /Cannot approve/);
 });
+
+test("tracking links to the same resource do not count as corroboration", () => {
+  const url = "https://github.com/example/demo";
+  const variant = url + ".git?utm_source=mirror";
+  assert.equal(decide({ primary: url, independent: variant }, {
+    requiredUrl: url, fetched: new Set([url, variant]),
+  }), "evidence_required");
+});
+
+test("only a held model response error gets a single retry", async () => {
+  for (const [held, message, expected] of [["true", "Pi response failed: error", 2],
+    ["false", "Pi response failed: error", 1], ["true", "Cannot verify previous reviews", 1]]) {
+    let calls = 0;
+    const run = async () => { calls++; throw new Error(message); };
+    await assert.rejects(processIssue({ env: { ISSUE_BODY: primary, HELD_REVIEW: held }, run }), { message });
+    assert.equal(calls, expected);
+  }
+});
