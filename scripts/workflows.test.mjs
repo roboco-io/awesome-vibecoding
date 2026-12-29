@@ -196,6 +196,7 @@ test("review queue reports are read-only and never infer omitted evidence", asyn
   const url = "https://example.org/";
   const issue = { title: "Example", body: url + "\nNo API key required.", comments: [] };
   assert.equal(reviewQueueItem(issue, policy), "Missing automation response");
+  assert.equal(reviewQueueItem({ ...issue, labels: [{ name: "awaiting-author" }] }, policy), "Awaiting submitter evidence");
   issue.comments.push({ author: { login: "github-actions" }, body: [
     "## 🤔 Needs maintainer review — Security-sensitive third-party tool",
     "| Security signal | Found in |", "|---|---|", "| api key | issue |", `| credential | ${url} |`,
@@ -244,7 +245,7 @@ test("daily review uses the last successful scheduled start and ignores PRs, clo
       },
     }, issues: {} };
     const item = { number: 12, updated_at: until, body: "https://example.com", labels: [] };
-    let items = [item, item, { ...item, number: 8, updated_at: since }, { ...item, number: 2, pull_request: {} },
+    let items = [item, item, { ...item, number: 9, labels: [{ name: "awaiting-author" }, { name: "needs-review" }] }, { ...item, number: 8, updated_at: since }, { ...item, number: 2, pull_request: {} },
       { ...item, number: 3, updated_at: "2026-12-30T00:00:00Z" }, { ...item, number: 4, body: "question" },
       { ...item, number: 7, body: "", labels: [{ name: "needs-review" }] }];
     const github = { rest, paginate: async (_, opts) => {

@@ -164,7 +164,7 @@ The daily Review queue report runs at 00:17 UTC or by manual dispatch. Its Actio
 Run the same comparison locally with Node 24.14 or later.
 
 ```sh
-gh issue list --limit 1000 --json number,title,body,author,comments > /tmp/issue-queue.json
+gh issue list --limit 1000 --json number,title,body,author,comments,labels > /tmp/issue-queue.json
 node scripts/review-queue.mjs /tmp/issue-queue.json
 ```
 
@@ -172,7 +172,7 @@ Optionally pass a second JSON file keyed by issue number, then by exact source U
 
 For a fresh AI assessment, manually dispatch **Reassess open submissions** on main with a JSON array of up to 100 issue numbers. Each job uses the configured AI and search services in a disposable checkout with read-only repository permissions. It includes submitter replies and applies the ordinary security checks. Read the job summaries and assessment logs before taking action. The run cannot publish edits, comment or close issues. The normal processing workflow still checks URL availability and duplicates before publication.
 
-At 00:37 UTC (09:37 KST) each day, **Reassess open submissions** selects open submissions updated since the start of the previous successful scheduled run. The first run looks back 24 hours. GitHub updates include edits, replies and label changes. Pull requests are excluded. An empty selection skips AI and search calls. The workflow reviews up to eight issues concurrently and reports decisions in Actions without changing GitHub issues or the catalog. Manual runs do not move the scheduled checkpoint. Leave the manual input empty to preview the selection without calling AI.
+At 00:37 UTC (09:37 KST) each day, **Reassess open submissions** selects open submissions updated since the start of the previous successful scheduled run. The first run looks back 24 hours. GitHub updates include edits, replies and label changes. Pull requests and issues awaiting submitter evidence are excluded so a reminder alone cannot trigger paid research. An empty selection skips AI and search calls. The workflow reviews up to eight issues concurrently and reports decisions in Actions without changing GitHub issues or the catalog. Manual runs do not move the scheduled checkpoint. Leave the manual input empty to preview the selection without calling AI.
 
 For issues labeled `needs-review`, the reassessment workflow uses the [second review policy](curation-policy.md#second-review-for-held-submissions). Open the Actions job summary to see the recommendation, flags, missing facts, evidence and next action. The structured result appears in the log under `Held review`. These jobs never write catalog changes, labels or comments. An execution failure is not a decision. Retry failed jobs using their issue numbers.
 

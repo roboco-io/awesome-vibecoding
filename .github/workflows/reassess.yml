@@ -47,6 +47,7 @@ jobs:
               ...context.repo, state: 'open', since, per_page: 100
             });
             const numbers = issues.filter(i => !i.pull_request && i.updated_at > since && i.updated_at <= until
+              && !i.labels.some(l => l.name === 'awaiting-author')
               && (i.labels.some(l => ['addition', 'needs-review'].includes(l.name))
                 || /https?:\/\//i.test(i.body || ''))).map(i => i.number);
             const selected = [...new Set(numbers)].sort((a,b) => a-b);

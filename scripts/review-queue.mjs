@@ -4,6 +4,7 @@ import { findSecuritySignals, loadRegistrationPolicy, SECURITY_FLAGS } from "./l
 
 export function reviewQueueItem(issue, policy, pages = {}) {
   const { comments, title, body, author } = issue;
+  if (issue.labels?.some(l => l.name === "awaiting-author")) return "Awaiting submitter evidence";
   const bot = comments.findLast(c => c.author?.login === "github-actions");
   if (!bot) return "Missing automation response";
   if (comments.at(-1) !== bot) return "Follow-up pending";
