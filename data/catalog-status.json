@@ -6415,6 +6415,35 @@
       ],
       "reviewed_on": "2026-12-29",
       "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/144"
+    },
+    {
+      "id": "resource-geonode-mcp",
+      "name": "Geonode MCP Server",
+      "url": "https://geonode.com/integrations/mcp",
+      "aliases": [
+        "https://geonode.com/integrations/mcp"
+      ],
+      "category": "context",
+      "status": "active",
+      "location": "extended",
+      "verified_on": "2026-12-29",
+      "scores": {
+        "activity": 2,
+        "documentation": 2,
+        "access": 1,
+        "independent_sources": 2,
+        "category_fit": 2
+      },
+      "scored_on": "2026-12-29",
+      "evidence_urls": [
+        "https://geonode.com/integrations/mcp",
+        "https://github.com/geonodecom/mcp",
+        "https://docs.geonode.com",
+        "https://registry.modelcontextprotocol.io/v0.1/servers/com.geonode%2Fmcp/versions/latest",
+        "https://docs.geonode.com/docs/scraper-api/guides/mcp/00_overview"
+      ],
+      "reviewed_on": "2026-12-29",
+      "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/84"
     }
   ]
 }
