@@ -479,6 +479,10 @@ test("incidental matches require fetched primary evidence and all occurrences to
     "No API key required. Hosted vault", "No API key rotation required", "No API key required. Remote commands"]) {
     assert.throws(() => run(text), /Security signals/);
   }
+  const npm = { source: "https://github.com/new/new", text: "Web App Hardening: Wildcard CORS + credentials, exposed sourcemaps" };
+  run("No model/API keys required).", [primary, npm]);
+  assert.throws(() => run("No model/API keys required).", [primary, { ...npm, text: npm.text + " Upload credentials." }]), /Security signals/);
+  assert.throws(() => run("No model/API keys required).", [primary, { ...npm, text: "Account + credentials, please." }]), /Security signals/);
   const lesson = { ...primary, text: "090. OAuth와 인증 보안 (090-oauth와-인증-보안.md)" };
   run("### Category\n\nLearn & Practice\n", [lesson]);
   assert.throws(() => run("CLI", [lesson]), /Security signals/);

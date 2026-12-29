@@ -59,7 +59,7 @@ function incidentalContext(signal, text, match, learning) {
   const after = text.slice(match.index + match[0].length, match.index + match[0].length + 100);
   if (signal === "api key" && /\bno (?:model[ /]|(?:(?:packages?|account|model|subscription),? ){1,4}or )?$/i.test(before)
       && /^(?: (?:is |are )?(?:needed|required)\b|[.)](?=\s|$))/i.test(after)) return "key not required";
-  if (signal === "credential" && /\bwildcard CORS with $/i.test(before)
+  if (signal === "credential" && /\bwildcard CORS (?:with|\+) $/i.test(before)
       && /^[.,)]/.test(after)) return "CORS configuration";
   if (signal === "oauth" && learning && /\b\d{1,4}[. -] *$/i.test(before)
       && /^(?:와|과| and| &)[ -](?:인증|authentication|security)/i.test(after)) return "numbered lesson";
