@@ -6241,6 +6241,150 @@
       ],
       "reviewed_on": "2026-12-29",
       "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/146"
+    },
+    {
+      "id": "resource-rulesfile",
+      "name": "RulesFile",
+      "url": "https://rulesfile.com",
+      "aliases": [
+        "https://rulesfile.com"
+      ],
+      "category": "context",
+      "status": "active",
+      "location": "extended",
+      "verified_on": "2026-12-29",
+      "scores": {
+        "activity": 2,
+        "documentation": 2,
+        "access": 2,
+        "independent_sources": 1,
+        "category_fit": 2
+      },
+      "scored_on": "2026-12-29",
+      "evidence_urls": [
+        "https://rulesfile.com",
+        "https://rulesfile.com/formats/agents-md/",
+        "https://rulesfile.com/stacks/",
+        "https://rulesfile.com/about/",
+        "https://www.saashub.com/rulesfile-status"
+      ],
+      "reviewed_on": "2026-12-29",
+      "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/101"
+    },
+    {
+      "id": "resource-testing-coding-agents-on-your-own-repository",
+      "name": "Testing coding agents on your own repository",
+      "url": "https://orbi.build/blog/best-ai-agent-for-coding/?ref=dir-awesome-vibecoding-roboco",
+      "aliases": [
+        "https://orbi.build/blog/best-ai-agent-for-coding/?ref=dir-awesome-vibecoding-roboco"
+      ],
+      "category": "learning",
+      "status": "active",
+      "location": "extended",
+      "verified_on": "2026-12-29",
+      "scores": {
+        "activity": 2,
+        "documentation": 2,
+        "access": 2,
+        "independent_sources": 1,
+        "category_fit": 2
+      },
+      "scored_on": "2026-12-29",
+      "evidence_urls": [
+        "https://orbi.build/blog/best-ai-agent-for-coding/?ref=dir-awesome-vibecoding-roboco",
+        "https://github.com/orbi-build/orbi",
+        "https://orbi.build/blog/best-ai-agent-for-coding/",
+        "https://github.com/earendil-works/pi/discussions/10687",
+        "https://docs.orbi.build/"
+      ],
+      "reviewed_on": "2026-12-29",
+      "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/105"
+    },
+    {
+      "id": "resource-clickhouse-loom",
+      "name": "ClickHouse Loom",
+      "url": "https://github.com/ClickHouse/loom",
+      "aliases": [
+        "https://github.com/ClickHouse/loom"
+      ],
+      "category": "context",
+      "status": "active",
+      "location": "extended",
+      "verified_on": "2026-12-29",
+      "scores": {
+        "activity": 2,
+        "documentation": 2,
+        "access": 2,
+        "independent_sources": 2,
+        "category_fit": 2
+      },
+      "scored_on": "2026-12-29",
+      "evidence_urls": [
+        "https://github.com/ClickHouse/loom",
+        "https://www.reviewramble.com/mcp-tools/clickhouse-loom",
+        "https://loom.clickhouse.com/docs/features/integrations/mcp-clients",
+        "https://neoneye.github.io/agent-memory-atlas/systems/clickhouse-loom/"
+      ],
+      "reviewed_on": "2026-12-29",
+      "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/117"
+    },
+    {
+      "id": "resource-anything-and-rocket-new-migration-checklist",
+      "name": "Anything and Rocket.new migration checklist",
+      "url": "https://vibescanhq.com/guides/anything-rocket-shutdown-migration-checklist",
+      "aliases": [
+        "https://vibescanhq.com/guides/anything-rocket-shutdown-migration-checklist"
+      ],
+      "category": "delivery",
+      "status": "active",
+      "location": "extended",
+      "verified_on": "2026-12-29",
+      "scores": {
+        "activity": 2,
+        "documentation": 2,
+        "access": 2,
+        "independent_sources": 2,
+        "category_fit": 2
+      },
+      "scored_on": "2026-12-29",
+      "evidence_urls": [
+        "https://vibescanhq.com/guides/anything-rocket-shutdown-migration-checklist",
+        "https://www.anything.com/docs/closure",
+        "https://www.rocket.new/shutdown",
+        "https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/",
+        "https://www.moneycontrol.com/news/business/startup/ai-vibe-coding-startup-rocket-new-informs-users-it-is-shutting-down-by-end-of-year-14091142.html"
+      ],
+      "reviewed_on": "2026-12-29",
+      "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/130"
+    },
+    {
+      "id": "resource-reset-tracker",
+      "name": "Reset Tracker",
+      "url": "https://codex-reset.opentunnel.asia/en/",
+      "aliases": [
+        "https://codex-reset.opentunnel.asia/en/"
+      ],
+      "category": "operations",
+      "status": "active",
+      "location": "extended",
+      "verified_on": "2026-12-29",
+      "scores": {
+        "activity": 2,
+        "documentation": 2,
+        "access": 2,
+        "independent_sources": 2,
+        "category_fit": 2
+      },
+      "scored_on": "2026-12-29",
+      "evidence_urls": [
+        "https://codex-reset.opentunnel.asia/en/",
+        "https://github.com/chendaleiQ/codex-reset",
+        "https://codex-reset.opentunnel.asia/feed.xml",
+        "https://codex-reset.opentunnel.asia/en/timeline",
+        "https://ai-tools.ever.works/item/codex-reset/"
+      ],
+      "reviewed_on": "2026-12-29",
+      "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/147"
     }
   ]
 }
