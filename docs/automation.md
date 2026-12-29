@@ -181,3 +181,15 @@ For issues labeled `needs-review`, the reassessment workflow uses the [second re
 Each held review has at most two model sessions of up to 510 seconds each. Network errors, transient search failures and model timeouts can trigger one retry. Authentication, configuration, invalid input and failed history checks stop the job. For a length error the retry can raise the token budget up to 32,768. Set the repository variable `AI_FALLBACK_PROVIDER` to a different configured provider to switch on eligible model errors. This uses that provider's own key, model and endpoint. No alternate is used unless configured. A second session can incur additional model and search costs.
 
 The Actions artifact `held-review-<issue>-<attempt>` contains `held-review.json` for 30 days. It includes the revision, issue, provider attempts and decision with evidence or a failure category. A failed run is not a rejection. The regression fixture replays the 42 reviews from December 29 without external calls. URL aliases differing only in tracking parameters, fragments or GitHub presentation do not count as independent evidence.
+
+### Evidence requests and timeouts
+
+A maintainer starts the clock by dispatching **Submission follow-up** on main with the reviewed `requests` JSON. The input maps issue numbers to a public `question` and the issue's exact GitHub `updatedAt` timestamp. This input is visible in Actions. Include no private material. An empty dispatch runs the daily sweep.
+
+```json
+{"123":{"question":"Could you link the current license?","updatedAt":"2026-12-29T00:00:00Z"}}
+```
+
+Only unchanged open issues with `needs-review` receive a request. A bot marker prevents duplicate requests. The `awaiting-author` label and the original request must both be present. Remove that label to stop the clock for a maintainer decision. The daily sweep at 00:07 UTC sends one reminder after 14 days and closes an unanswered request after 30 days, at least one day after the reminder. It never closes a submission for age alone.
+
+An author reply or body edit moves the issue back to maintainer review and starts a read-only reassessment. A response to a bot timeout with `review-expired` reopens the issue. Manual closures and rejections stay closed. The timeout uses the public request timestamp, even for submissions that were already old. The **Weekly issue review report** runs Monday at 01:17 UTC and on demand. It separates timeouts, completed submissions and other closures and links failed runs.

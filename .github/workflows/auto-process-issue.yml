@@ -36,6 +36,7 @@ jobs:
           github.event.issue.pull_request == null &&
           github.event.issue.state == 'open' &&
           contains(github.event.issue.labels.*.name, 'needs-review') &&
+          !contains(github.event.issue.labels.*.name, 'awaiting-author') &&
           github.event.comment.user.login == github.event.issue.user.login &&
           !startsWith(github.event.comment.body, '/'))
       )

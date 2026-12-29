@@ -1,0 +1,61 @@
+name: Submission follow-up
+on:
+  workflow_dispatch:
+    inputs:
+      requests:
+        description: 'Reviewed JSON keyed by issue number with question and updatedAt. Leave empty for the daily sweep.'
+        required: false
+        type: string
+  schedule:
+    - cron: '07 0 * * *'
+  issue_comment:
+    types: [created]
+  issues:
+    types: [edited]
+
+permissions:
+  contents: read
+  issues: write
+  actions: read
+
+jobs:
+  follow:
+    if: >-
+      github.ref == 'refs/heads/main' && (
+        github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' ||
+        (github.event.issue.pull_request == null &&
+          (contains(github.event.issue.labels.*.name, 'awaiting-author') ||
+           contains(github.event.issue.labels.*.name, 'review-expired')) &&
+          github.event.sender.id == github.event.issue.user.id))
+    concurrency:
+      group: submission-follow-up
+      cancel-in-progress: false
+      queue: max
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      numbers: ${{ steps.follow.outputs.numbers }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - id: follow
+        uses: actions/github-script@v9
+        env:
+          REQUESTS: ${{ inputs.requests }}
+        with:
+          script: |
+            const { lifecycle } = require('./scripts/review-lifecycle.cjs');
+            await lifecycle(github, context, core, process.env.REQUESTS);
+  reassess:
+    needs: follow
+    if: needs.follow.outputs.numbers != '[]'
+    permissions:
+      contents: read
+      issues: read
+      actions: read
+    uses: ./.github/workflows/reassess.yml
+    with:
+      numbers: ${{ needs.follow.outputs.numbers }}
+    secrets: inherit
