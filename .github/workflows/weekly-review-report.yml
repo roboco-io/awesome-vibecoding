@@ -1,0 +1,28 @@
+name: Weekly issue review report
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 1 * * 1'
+
+permissions:
+  actions: read
+  contents: read
+  issues: read
+
+jobs:
+  report:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Summarize issue processing and review runs
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const { weeklyReport } = require('./scripts/weekly-review-report.cjs');
+            const report = await weeklyReport(github, context.repo);
+            await core.summary.addRaw(report).write();
