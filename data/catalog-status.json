@@ -6564,6 +6564,36 @@
       ],
       "reviewed_on": "2026-12-29",
       "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/107"
+    },
+    {
+      "id": "resource-best-ai-mcp-tools-2026",
+      "name": "Best AI MCP Tools 2026: Setup, Security & Client Comparison Guide",
+      "url": "https://aiworkflows.tools/blog/best-ai-mcp-tools-2026",
+      "aliases": [
+        "https://aiworkflows.tools/blog/best-ai-mcp-tools-2026"
+      ],
+      "category": "learning",
+      "status": "active",
+      "location": "extended",
+      "verified_on": "2026-12-29",
+      "scores": {
+        "access": 2,
+        "activity": 2,
+        "category_fit": 2,
+        "documentation": 2,
+        "independent_sources": 1
+      },
+      "scored_on": "2026-12-29",
+      "evidence_urls": [
+        "https://aiworkflows.tools/blog/best-ai-mcp-tools-2026",
+        "https://aiworkflows.tools/about",
+        "https://aiworkflows.tools/",
+        "https://aiworkflows.tools/workflows/app-development",
+        "https://github.com/Sagargupta16/awesome-mcp-servers/pull/1052",
+        "https://github.com/taskade/awesome-vibe-coding/pull/263"
+      ],
+      "reviewed_on": "2026-12-29",
+      "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/113"
     }
   ]
 }
