@@ -30,7 +30,7 @@ The Kimi and Qwen defaults were verified against the official providers' authent
 
 Sources: [Kimi model list](https://platform.kimi.ai/docs/models), [Qwen model upgrade notice](https://www.alibabacloud.com/en/notice/alibaba_cloud_model_studio_model_upgrade_notice_81a?_p_lc=1). Pi packages are pinned to 0.85.1 in package.json and package-lock.json.
 
-The model IDs are explicit defaults, not an alias that automatically discovers future releases. Update the defaults or set `AI_MODEL` when adopting a new compatible model. A missing key, unavailable model, or provider error fails the run; it never silently falls back to another provider.
+The model IDs are explicit defaults, not an alias that automatically discovers future releases. Update the defaults or set `AI_MODEL` when adopting a new compatible model. Only read-only held reviews can switch to an explicitly configured fallback provider. A missing primary key fails the run.
 
 Register these organization secrets and grant this repository access:
 
@@ -47,6 +47,7 @@ Repository Actions variables provide optional overrides:
 
 | Variable | Default | Purpose |
 |---|---|---|
+| `AI_FALLBACK_PROVIDER` | Unset | Optional alternate for held reviews. Choose a different configured provider. |
 | `AI_PROVIDER` | `deepseek` | Select `deepseek`, `kimi`, or `qwen` |
 | `AI_MODEL` | Provider-specific default | Model ID in the same compatible family |
 | `AI_BASE_URL` | Provider-specific official endpoint | HTTPS regional endpoint; must match the API key |
@@ -101,7 +102,7 @@ Issue runs follow the [curation policy](curation-policy.md): a request that pass
 
 Search results can be stale cached copies. `fetch_page` asks Exa for `livecrawl: "preferred"`, so Exa crawls the page live and falls back to its cache only when the crawl fails. For a resource on `github.com`, the application also calls the GitHub API at run time (`GITHUB_TOKEN` from the workflow) and adds a "Live repository facts" section to the prompt with the license SPDX id, archived and disabled flags, last push, default branch and latest release. If the API call fails, the section holds `error: "unavailable"` and the run continues. The model must prefer these facts over search snippets and hold a request as `conflicting_evidence` only when live primary sources still disagree.
 
-When the submitter of an open issue labeled `needs-review` posts a comment that does not start with `/`, Auto Process Issue reviews the request again. Comments by maintainers, other users or bots do not trigger it, and a comment longer than 2000 characters is ignored. The workflow posts a comment with the marker `<!-- followup-rerun -->` before each re-review and stops without a re-review once two such comments exist, so one issue gets at most two re-reviews. The reply is passed as the `FOLLOWUP_COMMENT` environment variable, shown to the model as untrusted `followUp` data, its URLs become fetchable (the total stays capped at 10), and its text is included in the security-signal check. The validate step and duplicate check still use the issue body. A processed result removes `needs-review` and closes the issue, and a rejected result replaces the labels with `rejected`. Maintainers still use `/approve` or `/reject` at any time.
+When the submitter of an open issue labeled `needs-review` without `awaiting-author` posts a comment that does not start with `/`, Auto Process Issue reviews the request again. Comments by maintainers, other users or bots do not trigger it, and a comment longer than 2000 characters is ignored. The workflow posts a comment with the marker `<!-- followup-rerun -->` before each re-review and stops without a re-review once two such comments exist, so one issue gets at most two re-reviews. The reply is passed as the `FOLLOWUP_COMMENT` environment variable, shown to the model as untrusted `followUp` data, its URLs become fetchable (the total stays capped at 10), and its text is included in the security-signal check. The validate step and duplicate check still use the issue body. A processed result removes `needs-review` and closes the issue, and a rejected result replaces the labels with `rejected`. Maintainers still use `/approve` or `/reject` at any time.
 
 ### Reprocessing pending issues
 
@@ -175,4 +176,8 @@ At 00:37 UTC (09:37 KST) each day, **Reassess open submissions** selects open su
 
 For issues labeled `needs-review`, the reassessment workflow uses the [second review policy](curation-policy.md#second-review-for-held-submissions). Open the Actions job summary to see the recommendation, flags, missing facts, evidence and next action. The structured result appears in the log under `Held review`. These jobs never write catalog changes, labels or comments. An execution failure is not a decision. Retry failed jobs using their issue numbers.
 
-A held review retries a model response error once with a new session. The second attempt can incur model and search costs. Catalog writers do not retry this way. A failed retry remains a failed job. URL aliases differing only in tracking parameters, fragments or GitHub presentation do not count as independent evidence.
+### Reliability and review history
+
+Each held review has at most two model sessions of up to 510 seconds each. Network errors, transient search failures and model timeouts can trigger one retry. Authentication, configuration, invalid input and failed history checks stop the job. For a length error the retry can raise the token budget up to 32,768. Set the repository variable `AI_FALLBACK_PROVIDER` to a different configured provider to switch on eligible model errors. This uses that provider's own key, model and endpoint. No alternate is used unless configured. A second session can incur additional model and search costs.
+
+The Actions artifact `held-review-<issue>-<attempt>` contains `held-review.json` for 30 days. It includes the revision, issue, provider attempts and decision with evidence or a failure category. A failed run is not a rejection. The regression fixture replays the 42 reviews from December 29 without external calls. URL aliases differing only in tracking parameters, fragments or GitHub presentation do not count as independent evidence.

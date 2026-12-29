@@ -1,5 +1,10 @@
 name: Reassess open submissions
 on:
+  workflow_call:
+    inputs:
+      numbers:
+        required: true
+        type: string
   schedule:
     - cron: '37 0 * * *'
   workflow_dispatch:
@@ -24,7 +29,7 @@ jobs:
       numbers: ${{ steps.daily.outputs.numbers || steps.validate.outputs.numbers }}
     steps:
       - id: daily
-        if: github.event_name == 'schedule' || inputs.numbers == ''
+        if: inputs.numbers == ''
         uses: actions/github-script@v9
         with:
           script: |
@@ -51,7 +56,7 @@ jobs:
             if (selected.length > 256) throw Error('More than 256 changes. Split the review into batches.');
             core.setOutput('numbers', JSON.stringify(selected));
       - id: validate
-        if: github.event_name == 'workflow_dispatch' && inputs.numbers != ''
+        if: inputs.numbers != ''
         env:
           NUMBERS: ${{ inputs.numbers }}
         run: |
@@ -98,6 +103,7 @@ jobs:
         id: pi
         env:
           AI_PROVIDER: ${{ vars.AI_PROVIDER || 'deepseek' }}
+          AI_FALLBACK_PROVIDER: ${{ vars.AI_FALLBACK_PROVIDER }}
           AI_MODEL: ${{ vars.AI_MODEL }}
           AI_BASE_URL: ${{ vars.AI_BASE_URL }}
           AI_MAX_TURNS: ${{ vars.AI_MAX_TURNS }}
@@ -114,6 +120,14 @@ jobs:
           FOLLOWUP_COMMENT: ${{ steps.issue.outputs.followup }}
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/auto-process-issue.mjs
+      - name: Archive held review
+        if: always() && steps.issue.outputs.held == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: held-review-${{ matrix.number }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/held-review.json
+          if-no-files-found: error
+          retention-days: 30
       - name: Summarize decision
         if: steps.issue.outputs.held != 'true'
         env:

@@ -8,6 +8,24 @@ const PROVIDERS = {
   qwen: { catalog: "qwen-token-plan", model: "qwen3.8-max", key: "DASHSCOPE_API_KEY", baseUrl: "https://dashscope-intl.aliyuncs.com/compatible-mode/v1" },
 };
 
+export function providerName(env) {
+  const name = env.AI_PROVIDER || "deepseek";
+  return Object.hasOwn(PROVIDERS, name) ? name : "unknown";
+}
+
+export function fallbackEnvironment(env) {
+  const provider = env.AI_FALLBACK_PROVIDER;
+  if (!provider || provider === providerName(env) || !Object.hasOwn(PROVIDERS, provider)) return;
+  const key = PROVIDERS[provider].key;
+  if (!env[key]?.trim()) return;
+  // Whitelist only the fallback credentials, research access and numeric budgets.
+  return {
+    AI_PROVIDER: provider, [key]: env[key], EXA_API_KEY: env.EXA_API_KEY,
+    AI_MAX_TURNS: env.AI_MAX_TURNS, AI_MAX_TOKENS: env.AI_MAX_TOKENS,
+    AI_TIMEOUT_SECONDS: env.AI_TIMEOUT_SECONDS,
+  };
+}
+
 function positiveInteger(env, name, fallback, max) {
   const value = Number(env[name] || fallback);
   if (!Number.isInteger(value) || value < 1 || value > max) throw new Error(`${name} must be an integer from 1 to ${max}`);

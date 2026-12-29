@@ -15,7 +15,17 @@ import { prepareCatalogUpdates } from "./catalog-updates.mjs";
 import { decideReview, reviewSchema } from "./held-review.mjs";
 import { CATEGORIES } from "./categories.mjs";
 
-export async function runSession(session, prompt, { maxTurns, timeoutMs }) {
+// Keep provider response bodies out of error messages and stored review records.
+function modelFailure(message) {
+  if (message.stopReason !== "error") return message.stopReason;
+  const detail = message.errorMessage || "";
+  if (/\b(401|403)\b|invalid.api.key|unauthorized/i.test(detail)) return "authentication";
+  if (/\b429\b|rate.limit/i.test(detail)) return "rate_limit";
+  if (/\b(400|404|422)\b|invalid.request/i.test(detail)) return "invalid_request";
+  return "error";
+}
+
+export async function runSession(session, prompt, { maxTurns, timeoutMs, heldReview = false }) {
   let turns = 0;
   let failure;
   const abort = message => {
@@ -25,7 +35,7 @@ export async function runSession(session, prompt, { maxTurns, timeoutMs }) {
   const unsubscribe = session.subscribe(event => {
     if (event.type === "turn_start" && ++turns > maxTurns) abort("Pi turn limit exceeded");
     if (event.type === "message_end" && event.message?.role === "assistant" && ["error", "aborted", "length"].includes(event.message.stopReason)) {
-      abort(`Pi response failed: ${event.message.stopReason}`);
+      abort(`Pi response failed: ${heldReview ? modelFailure(event.message) : event.message.stopReason}`);
     }
   });
   const timeout = setTimeout(() => abort("Pi execution timeout"), timeoutMs);
@@ -229,7 +239,8 @@ export async function runAutomation({ prompt, cwd = process.cwd(), env = process
       tools: tools.map(tool => tool.name), customTools: tools,
     });
     console.log(`Pi: ${config.provider}/${config.model.id}`);
-    await runSession(session, prompt, config);
+    // Reserve time for a second read-only session within the 20-minute job.
+    await runSession(session, prompt, heldReview ? { ...config, heldReview, timeoutMs: Math.min(510000, config.timeoutMs) } : config);
     if (researchError) throw researchError;
     if (!submission) throw new Error("Pi finished without submitting a result");
     if (heldReview) return submission;
