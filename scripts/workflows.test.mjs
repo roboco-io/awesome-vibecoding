@@ -210,7 +210,8 @@ test("review queue reports are read-only and never infer omitted evidence", asyn
 
 test("bulk reassessment isolates open issues and uses the unapproved path", async () => {
   const data = await workflow("reassess");
-  assert.deepEqual(Object.keys(data.on), ["workflow_dispatch"]);
+  assert.deepEqual(data.on.schedule, [{ cron: "37 0 * * *" }]);
+  assert.equal(data.on.workflow_dispatch.inputs.numbers.required, false);
   assert.deepEqual(data.permissions, { contents: "read", issues: "read" });
   assert.equal(data.jobs.select.if, "github.ref == 'refs/heads/main'");
   const { steps } = data.jobs.review;
@@ -220,4 +221,42 @@ test("bulk reassessment isolates open issues and uses the unapproved path", asyn
   assert.match(load, /c.user\?\.id === data.user.id/);
   assert.equal(steps.find(step => step.id === "pi").run, "node scripts/auto-process-issue.mjs");
   assert.doesNotMatch(JSON.stringify(steps), /git push|issue-approval|createComment/);
+});
+
+test("daily review uses the last successful scheduled start and ignores PRs, closed and unchanged issues", async () => {
+  const { jobs } = await workflow("reassess");
+  assert.deepEqual(jobs.select.permissions, { actions: "read", issues: "read" });
+  assert.match(jobs.review.if, /numbers != '\[\]'/);
+  assert.match(jobs.review.if, /inputs.numbers != ''/);
+  const script = jobs.select.steps.find(step => step.id === "daily").with.script;
+  const until = "2026-12-29T00:37:00Z";
+  for (const last of [null, "2026-12-25T00:37:00Z"]) {
+    const since = last || "2026-12-28T00:37:00Z";
+    const summary = { addHeading: () => summary, addRaw: () => summary, addEOL: () => summary, write() {} };
+    let output;
+    const core = { summary, setOutput(key, value) { output = value; } };
+    const rest = { actions: {
+      getWorkflowRun: async () => ({ data: { created_at: until } }),
+      listWorkflowRuns: async opts => {
+        assert.equal(opts.event, "schedule");
+        assert.equal(opts.status, "success");
+        return { data: { workflow_runs: last ? [{ created_at: last }] : [] } };
+      },
+    }, issues: {} };
+    const item = { number: 12, updated_at: until, body: "https://example.com", labels: [] };
+    let items = [item, item, { ...item, number: 8, updated_at: since }, { ...item, number: 2, pull_request: {} },
+      { ...item, number: 3, updated_at: "2026-12-30T00:00:00Z" }, { ...item, number: 4, body: "question" },
+      { ...item, number: 7, body: "", labels: [{ name: "needs-review" }] }];
+    const github = { rest, paginate: async (_, opts) => {
+      assert.equal(opts.state, "open");
+      assert.equal(opts.since, since);
+      return items;
+    } };
+    const run = () => vm.runInNewContext(`(async () => {${script}})()`, { core, github, context: {} });
+    await run();
+    assert.equal(output, "[7,12]");
+    items = [];
+    await run();
+    assert.equal(output, "[]");
+  }
 });

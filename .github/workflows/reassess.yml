@@ -1,10 +1,12 @@
 name: Reassess open submissions
 on:
+  schedule:
+    - cron: '37 0 * * *'
   workflow_dispatch:
     inputs:
       numbers:
-        description: JSON array of open issue numbers (up to 100)
-        required: true
+        description: JSON array of up to 100 open issue numbers. Leave empty to preview the daily selection.
+        required: false
         type: string
 
 permissions:
@@ -15,10 +17,41 @@ jobs:
   select:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      issues: read
     outputs:
-      numbers: ${{ steps.validate.outputs.numbers }}
+      numbers: ${{ steps.daily.outputs.numbers || steps.validate.outputs.numbers }}
     steps:
+      - id: daily
+        if: github.event_name == 'schedule' || inputs.numbers == ''
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const { data: current } = await github.rest.actions.getWorkflowRun({
+              ...context.repo, run_id: context.runId
+            });
+            const { data } = await github.rest.actions.listWorkflowRuns({
+              ...context.repo, workflow_id: 'reassess.yml', event: 'schedule',
+              branch: 'main', status: 'success', per_page: 1
+            });
+            const until = current.created_at;
+            const since = data.workflow_runs[0]?.created_at
+              ?? new Date(Date.parse(until) - 86400000).toISOString().replace('.000Z', 'Z');
+            const issues = await github.paginate(github.rest.issues.listForRepo, {
+              ...context.repo, state: 'open', since, per_page: 100
+            });
+            const numbers = issues.filter(i => !i.pull_request && i.updated_at > since && i.updated_at <= until
+              && (i.labels.some(l => ['addition', 'needs-review'].includes(l.name))
+                || /https?:\/\//i.test(i.body || ''))).map(i => i.number);
+            const selected = [...new Set(numbers)].sort((a,b) => a-b);
+            await core.summary.addHeading('Changed open submissions')
+              .addRaw(`From ${since} through ${until} · ${selected.length} issue(s)`).addEOL()
+              .addRaw(selected.map(n => '#' + n).join(', ') || 'No AI calls needed.').write();
+            if (selected.length > 256) throw Error('More than 256 changes. Split the review into batches.');
+            core.setOutput('numbers', JSON.stringify(selected));
       - id: validate
+        if: github.event_name == 'workflow_dispatch' && inputs.numbers != ''
         env:
           NUMBERS: ${{ inputs.numbers }}
         run: |
@@ -27,6 +60,7 @@ jobs:
 
   review:
     needs: select
+    if: needs.select.outputs.numbers != '[]' && (github.event_name == 'schedule' || inputs.numbers != '')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
