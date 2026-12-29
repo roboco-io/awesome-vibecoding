@@ -496,3 +496,20 @@ test("comments separate disposition and risk without copying page text", () => {
   securitySignals.push({ signal: "vault", source: "issue" });
   assert.match(comment(security()), /Security risk:\*\* Medium/);
 });
+
+test("reassessment preserves risk flags across pages and approval cannot erase custody", async () => {
+  const { previousRisks } = await import("./lib/process-issue.mjs");
+  const env = { GITHUB_TOKEN: "test", GITHUB_REPOSITORY: "example/repo", ISSUE_NUMBER: "3" };
+  const comment = (login, flags) => ({ user: { login }, body: formatIssueComment({
+    status: "uncertain", manualReason: "security_sensitive", security: security(flags), reason: "Review",
+  }) });
+  const priorRisks = await previousRisks(env, async url => ({ ok: true, json: async () => url.endsWith("page=1")
+    ? Array(100).fill(comment("submitter", { handlesPayments: true }))
+    : [comment("github-actions[bot]", { storesThirdPartyCredentials: true, executesRemoteCommands: true })] }));
+  assert.deepEqual(priorRisks, ["storesThirdPartyCredentials", "executesRemoteCommands"]);
+  assert.throws(() => checkSecurity(security(), securityCtx({ priorRisks })), /Security-sensitive/);
+  assert.throws(() => checkSecurity(security(), securityCtx({ priorRisks, approved: true })), /Prior credential custody/);
+  assert.throws(() => checkSecurity(security({ storesThirdPartyCredentials: true }), securityCtx({ priorRisks, approved: true })), /audit evidence/);
+  checkSecurity(security(), securityCtx({ priorRisks: ["executesRemoteCommands"], approved: true }));
+  await assert.rejects(previousRisks(env, async () => ({ ok: false, status: 503 })), /Cannot verify/);
+});

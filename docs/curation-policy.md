@@ -96,3 +96,7 @@ Task shortlist limits are code 10, apps 8, context 8, quality 8, delivery 6, ope
 The automated writer remains conservative about destructive changes: it reports lifecycle contradictions as `uncertain` and fails the weekly publication step, leaving the evidence/reason in the Actions log. Maintainers update the registry and history before removing or replacing entries. It does not silently renew verification dates or claim perpetual validity.
 
 Search results can be stale cached copies. When sources disagree on a fact that can change (license, archive state, pricing, availability, release date), the automation reads the primary source live and uses live GitHub repository facts, and it holds a request as `conflicting_evidence` only when live primary sources still disagree, naming the dates and sources in the reason.
+
+### Repeated reviews
+
+Before processing an issue, the workflow checks previous security flag tables posted by the GitHub Actions bot. Any earlier positive risk flag keeps the issue in manual review even when a new scan misses it. Approval can waive payment or remote execution review. Previously recorded third-party credential storage or relay still requires the corresponding flag and audit evidence. A failure to read the review history stops publication.

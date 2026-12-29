@@ -90,19 +90,22 @@ export function securityRisk(security, findings) {
   return SECURITY_FLAGS.every(flag => security?.[flag] === false) ? "Low" : "Unknown";
 }
 
-export function checkSecurity(security, { signals, vendors = [], resourceUrl, approved, observedUrls, sources = [], acceptedAuditStandards = [] }) {
+export function checkSecurity(security, { priorRisks = [], signals, vendors = [], resourceUrl, approved, observedUrls, sources = [], acceptedAuditStandards = [] }) {
   const { evidenceUrls } = security || {};
   if (![...SECURITY_FLAGS, "officialVendor"].every(flag => typeof security?.[flag] === "boolean") || !Array.isArray(evidenceUrls) || !evidenceUrls.length || evidenceUrls.length > 5 || evidenceUrls.some(url => typeof url !== "string")) {
     throw new Error(`security requires boolean ${SECURITY_FLAGS.join(", ")}, officialVendor and 1-5 evidenceUrls`);
   }
   if (evidenceUrls.some(url => !observedUrls.has(url))) throw new Error("Security evidence URL was not returned by a search or page fetch in this run");
   if (approved) {
+    for (const flag of ["storesThirdPartyCredentials", "relaysCredentials"]) {
+      if (priorRisks.includes(flag) && !security[flag]) throw new Error("Prior credential custody requires review and audit evidence; submit uncertain with manualReason security_sensitive");
+    }
     const { audit } = security;
     const audited = audit && acceptedAuditStandards.includes(audit.standard) && typeof audit.auditor === "string" && audit.auditor.trim() && observedUrls.has(audit.evidenceUrl);
     if ((security.storesThirdPartyCredentials || security.relaysCredentials) && !audited) throw new Error("Credential custody requires audit evidence (acceptedAuditStandards); submit uncertain with manualReason security_sensitive");
     return;
   }
-  if (SECURITY_FLAGS.some(flag => security[flag])) throw new Error("Security-sensitive third-party tool; submit uncertain with manualReason security_sensitive");
+  if (priorRisks.length || SECURITY_FLAGS.some(flag => security[flag])) throw new Error("Security-sensitive third-party tool; submit uncertain with manualReason security_sensitive");
   if (isVerifiedVendor(resourceUrl, vendors)) return;
   const matched = findSecuritySignals(signals, sources);
   // Search hits or submitter claims alone cannot clear a signal.

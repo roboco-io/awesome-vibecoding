@@ -67,7 +67,7 @@ function describeReplacement({ replacement, categoryScores = [] }, resources, po
 
 const literals = values => Type.Union(values.map(value => Type.Literal(value)));
 
-export async function runAutomation({ prompt, cwd = process.cwd(), env = process.env, requiredUrl, weekly = false, fetchableUrls, approved = false, issueUrl, issueText = [] }) {
+export async function runAutomation({ prompt, cwd = process.cwd(), env = process.env, requiredUrl, weekly = false, fetchableUrls, approved = false, issueUrl, priorRisks = [], issueText = [] }) {
   const config = resolveConfig(env);
   if (weekly && !env.EXA_API_KEY) throw new Error("Weekly research requires EXA_API_KEY");
   const originals = await readOriginals(cwd);
@@ -150,7 +150,7 @@ export async function runAutomation({ prompt, cwd = process.cwd(), env = process
           if (submission) throw new Error("A result has already been accepted");
           checkResultFields(proposal, { weekly, approved, policy });
           validateEvidence(proposal, { searched: searchedUrls, fetched: fetchedUrls, submittedUrl: requiredUrl, policy, requireIndependent: !weekly && !approved });
-          if (!weekly && proposal.status === "processed") checkSecurity(proposal.security, { signals: policy.securitySignals, vendors: policy.verifiedVendors, resourceUrl: requiredUrl, approved, observedUrls: new Set([...searchedUrls, ...fetchedUrls]), sources: securitySources(), acceptedAuditStandards: policy.acceptedAuditStandards });
+          if (!weekly && proposal.status === "processed") checkSecurity(proposal.security, { priorRisks, signals: policy.securitySignals, vendors: policy.verifiedVendors, resourceUrl: requiredUrl, approved, observedUrls: new Set([...searchedUrls, ...fetchedUrls]), sources: securitySources(), acceptedAuditStandards: policy.acceptedAuditStandards });
           const changed = weekly
             ? prepareUpdates(originals, proposal, { requiredUrl })
             : prepareCatalogUpdates(originals, proposal, { requiredUrl, policy, today, approved, searchedUrls: [...searchedUrls], fetchedUrls: [...fetchedUrls], issueUrl });
