@@ -6594,6 +6594,33 @@
       ],
       "reviewed_on": "2026-12-29",
       "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/113"
+    },
+    {
+      "id": "resource-kanban-code",
+      "name": "Kanban Code",
+      "url": "https://github.com/langwatch/kanban-code",
+      "aliases": [
+        "https://github.com/langwatch/kanban-code"
+      ],
+      "category": "operations",
+      "status": "active",
+      "location": "extended",
+      "verified_on": "2026-12-30",
+      "scores": {
+        "activity": 2,
+        "documentation": 2,
+        "access": 2,
+        "independent_sources": 2,
+        "category_fit": 2
+      },
+      "scored_on": "2026-12-30",
+      "evidence_urls": [
+        "https://github.com/langwatch/kanban-code",
+        "https://www.codeline.co/thoughts/repo-review/2026/kanban-code-managing-parallel-claude-agents",
+        "https://deepwiki.com/langwatch/kanban-code"
+      ],
+      "reviewed_on": "2026-12-30",
+      "review_issue": "https://github.com/roboco-io/awesome-vibecoding/issues/156"
     }
   ]
 }
