@@ -28,7 +28,7 @@ The Kimi and Qwen defaults were verified against the official providers' authent
 | `kimi` | `kimi-k3` | `https://api.moonshot.ai/v1` | `KIMI_API_KEY` |
 | `qwen` | `qwen3.8-max` | `https://dashscope-intl.aliyuncs.com/compatible-mode/v1` | `DASHSCOPE_API_KEY` |
 
-Sources: [Kimi model list](https://platform.kimi.ai/docs/models), [Qwen model upgrade notice](https://www.alibabacloud.com/en/notice/alibaba_cloud_model_studio_model_upgrade_notice_81a?_p_lc=1). Pi packages are pinned to 0.85.1 in package.json and package-lock.json.
+Sources: [Kimi model list](https://platform.kimi.ai/docs/models), [Qwen model upgrade notice](https://www.alibabacloud.com/en/notice/alibaba_cloud_model_studio_model_upgrade_notice_81a?_p_lc=1). Pi packages are pinned to 1.12.0. The SDK uses `deepseek-flash` as the catalog template while requests keep the configured model ID. An npm override replaces Pi’s exact `minimatch@11.0.13` pin with 11.0.31 for [GHSA-p9q2-3w37-w9wr](https://github.com/advisories/GHSA-p9q2-3w37-w9wr). Remove the override when Pi ships a patched version and a clean install passes `npm audit`.
 
 The model IDs are explicit defaults, not an alias that automatically discovers future releases. Update the defaults or set `AI_MODEL` when adopting a new compatible model. Only read-only held reviews can switch to an explicitly configured fallback provider. A missing primary key fails the run.
 

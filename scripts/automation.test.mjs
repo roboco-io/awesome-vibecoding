@@ -11,6 +11,7 @@ import { fetchRepoFacts } from "./lib/repo-facts.mjs";
 import { ResearchStore } from "./lib/research-store.mjs";
 import { validateEvidence, CURATION_CHECKS } from "./lib/curation.mjs";
 import { loadRegistrationPolicy } from "./lib/registration-policy.mjs";
+import { getCurrentTools } from "@earendil-works/pi-ai";
 import { ModelRuntime } from "@earendil-works/pi-coding-agent";
 import { createAssistantMessageEventStream } from "@earendil-works/pi-ai/utils/event-stream";
 
@@ -197,7 +198,7 @@ test("real Pi SDK executes only custom tools and persists only a successful full
     return { ok: true, json: async () => ({ results: [{ url: "https://new.example/", title: "New", text: "Official docs" }] }) };
   });
   t.mock.method(ModelRuntime.prototype, "streamSimple", (model, context) => {
-    assert.deepEqual(context.tools.map(tool => tool.name).sort(), ["lookup_resource", "read_readme", "search_web", "submit_result"]);
+    assert.deepEqual(getCurrentTools(context.messages).map(tool => tool.name).sort(), ["lookup_resource", "read_readme", "search_web", "submit_result"]);
     const step = call++ % 3;
     const p = { ...proposal(), placement: "readme", resource: { id: "resource-new", name: "New", category: "context" }, scores, security: security() };
     if (rejectCriteria) p.checks.relevant = false;
@@ -246,7 +247,7 @@ test("fetch_page only reads issue URLs", async t => {
   let call = 0;
   let toolResults = [];
   t.mock.method(ModelRuntime.prototype, "streamSimple", (model, context) => {
-    assert.ok(context.tools.some(tool => tool.name === "fetch_page"));
+    assert.ok(getCurrentTools(context.messages).some(tool => tool.name === "fetch_page"));
     const step = call++;
     toolResults = context.messages.filter(message => message.role === "toolResult");
     const url = step === 0 ? "https://other.example/" : "https://issue.example/";

@@ -3,7 +3,7 @@ import { getModel } from "@earendil-works/pi-ai/compat";
 export const DEEPSEEK_DEFAULT_MODEL = "deepseek-v4-flash";
 
 const PROVIDERS = {
-  deepseek: { catalog: "deepseek", model: DEEPSEEK_DEFAULT_MODEL, key: "DEEPSEEK_API_KEY", baseUrl: "https://api.deepseek.com" },
+  deepseek: { catalog: "deepseek", template: "deepseek-flash", model: DEEPSEEK_DEFAULT_MODEL, key: "DEEPSEEK_API_KEY", baseUrl: "https://api.deepseek.com" },
   kimi: { catalog: "moonshotai", model: "kimi-k3", key: "KIMI_API_KEY", baseUrl: "https://api.moonshot.ai/v1" },
   qwen: { catalog: "qwen-token-plan", model: "qwen3.8-max", key: "DASHSCOPE_API_KEY", baseUrl: "https://dashscope-intl.aliyuncs.com/compatible-mode/v1" },
 };
@@ -37,7 +37,8 @@ export function resolveConfig(env = process.env) {
   const preset = PROVIDERS[provider];
   if (!preset) throw new Error("AI_PROVIDER must be deepseek, kimi, or qwen");
   if (!env[preset.key]?.trim()) throw new Error(`Missing ${preset.key}`);
-  const template = getModel(preset.catalog, preset.model);
+  // Pi 1.x renamed the Flash catalog entry. Keep the configured API model ID.
+  const template = getModel(preset.catalog, preset.template ?? preset.model);
   if (!template) throw new Error(`Pi catalog is missing ${preset.model}`);
   const baseUrl = env.AI_BASE_URL || preset.baseUrl;
   const parsed = new URL(baseUrl);
