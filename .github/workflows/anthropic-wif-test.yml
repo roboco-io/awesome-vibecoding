@@ -30,9 +30,9 @@ jobs:
           {
             "grant_type": "urn:ietf:params:oauth:grant-type:jwt-bearer",
             "assertion": "$JWT",
-            "federation_rule_id": "fdrl_01FMjqtJKrvKVrzz4UZY9Dnz",
+            "federation_rule_id": "fdrl_01AFAQRJitNUEk7JFHDCGFCH",
             "organization_id": "c69819cd-8790-452e-ba94-04d342273720",
-            "service_account_id": "svac_01E6dHPXL6taLtuBAPm3vHAX",
+            "service_account_id": "svac_01W3uJS6RnnQETWvCePuD5hX",
             "workspace_id": "wrkspc_01TysYXRcWqyx1XsoWbnxPDz"
           }
           JSON
