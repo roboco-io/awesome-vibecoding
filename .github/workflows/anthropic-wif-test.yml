@@ -1,0 +1,42 @@
+# Each successful run sends Claude one billed message.
+# Delete this file after testing.
+name: anthropic-wif-test
+on:
+  push:
+    branches: ["**"]
+    paths: [.github/workflows/anthropic-wif-test.yml]
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  call-claude:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch GitHub OIDC token
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const token = await core.getIDToken('https://api.anthropic.com');
+            core.setSecret(token);
+            core.exportVariable('JWT', token);
+      - name: Exchange for an Anthropic access token and call Claude
+        run: |
+          ACCESS_TOKEN=$(curl -sS https://api.anthropic.com/v1/oauth/token \
+            -H "content-type: application/json" \
+            --data @- <<JSON | jq -er '.access_token // error(tojson)'
+          {
+            "grant_type": "urn:ietf:params:oauth:grant-type:jwt-bearer",
+            "assertion": "$JWT",
+            "federation_rule_id": "fdrl_01FMjqtJKrvKVrzz4UZY9Dnz",
+            "organization_id": "c69819cd-8790-452e-ba94-04d342273720",
+            "service_account_id": "svac_01E6dHPXL6taLtuBAPm3vHAX",
+            "workspace_id": "wrkspc_01TysYXRcWqyx1XsoWbnxPDz"
+          }
+          JSON
+          ) && curl -sS https://api.anthropic.com/v1/messages \
+            -H "authorization: Bearer $ACCESS_TOKEN" \
+            -H "anthropic-version: 2026-10-21" \
+            -H "content-type: application/json" \
+            --data '{"model": "claude-sonnet-5-6", "max_tokens": 1024,
+              "messages": [{"role": "user", "content": "Hello, Claude"}]}' \
+            | jq -e 'if .type == "error" then error(tojson) else . end'
