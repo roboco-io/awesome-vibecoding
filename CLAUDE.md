@@ -13,7 +13,7 @@ awesome-vibecoding/
 ├── README.md                    # English source (edit this only)
 ├── README.ko.md                 # Korean translation (auto-generated)
 ├── README.ja.md                 # Japanese translation (auto-generated)
-├── package.json                 # Pi SDK dependencies (@earendil-works/pi-coding-agent)
+├── package.json                 # Anthropic SDK and Pi SDK dependencies
 ├── scripts/
 │   ├── weekly-update.mjs        # SDK script for weekly updates
 │   ├── auto-process-issue.mjs   # SDK script for issue auto-processing
@@ -27,9 +27,9 @@ awesome-vibecoding/
 │   └── settings.json            # PostToolUse hook config
 └── .github/
     ├── workflows/
-    │   ├── weekly-update.yml    # Weekly content update via Pi + Kimi/Qwen + Exa
-    │   ├── auto-process-issue.yml # Issue auto-processing via Pi SDK
-    │   └── issue-approval.yml   # Manual approval via Pi SDK
+    │   ├── weekly-update.yml    # Weekly content update via Claude (or DeepSeek/Kimi/Qwen) + Exa
+    │   ├── auto-process-issue.yml # Issue auto-processing
+    │   └── issue-approval.yml   # Manual approval
     └── prompts/
         ├── issue-auto-process.md # Prompt for issue auto-processing
         └── issue-approval.md    # Prompt for issue approval
@@ -43,8 +43,8 @@ awesome-vibecoding/
 ```
 Runs parallel agents to sync README.md changes to Korean and Japanese versions.
 
-### GitHub Actions Workflows (Pi SDK)
-- **weekly-update.yml**: Runs every Sunday, uses Exa Search API with Pi and DeepSeek (default; Kimi or Qwen selectable) to find new tools, commits directly to main. Script: `scripts/weekly-update.mjs`
+### GitHub Actions Workflows
+- **weekly-update.yml**: Runs every Sunday, uses Exa Search API with Claude through the Anthropic SDK (default, keyless WIF; DeepSeek, Kimi or Qwen selectable through Pi) to find new tools, commits directly to main. Script: `scripts/weekly-update.mjs`
 - **auto-process-issue.yml**: Triggers on issue creation with an `addition` label or URL, or when a human adds the label — validates URL, checks duplicates, then auto-processes and commits to main. Script: `scripts/auto-process-issue.mjs`
 - **issue-approval.yml**: Manual fallback — `/approve` retries an approved resource with duplicate/translation validation, `/reject` closes with reason. Script: `scripts/issue-approval.mjs`
 
@@ -55,7 +55,7 @@ Runs parallel agents to sync README.md changes to Korean and Japanese versions.
 3. **Follow table formats** — each section uses specific table structures
 4. **All tools need links** — use official GitHub repos or product pages
 
-CI uses `scripts/lib/pi-runner.mjs` and `.github/prompts/` with explicit custom tools. It does not load local Claude hooks. See `docs/automation.md` for provider variables and organization secrets.
+CI uses `scripts/lib/pi-runner.mjs` (engines: `claude-engine.mjs`, `pi-engine.mjs`) and `.github/prompts/` with explicit custom tools. It does not load local Claude hooks. See `docs/automation.md` for provider variables and organization secrets.
 
 ## Hook System
 
