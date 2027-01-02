@@ -19,6 +19,9 @@ jobs:
             const token = await core.getIDToken('https://api.anthropic.com');
             core.setSecret(token);
             core.exportVariable('JWT', token);
+            const c = JSON.parse(Buffer.from(token.split('.')[1], 'base64url').toString());
+            for (const k of ['iss', 'sub', 'aud', 'repository', 'repository_owner', 'ref', 'event_name', 'workflow_ref']) core.info(`claim ${k}=${c[k]}`);
+            core.info(`claim lifetime=${c.exp - c.iat}s`);
       - name: Exchange for an Anthropic access token and call Claude
         run: |
           ACCESS_TOKEN=$(curl -sS https://api.anthropic.com/v1/oauth/token \
