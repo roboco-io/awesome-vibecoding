@@ -1,15 +1,18 @@
 import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { fallbackEnvironment, providerName } from "./pi-config.mjs";
+import { defaultMaxTokens, fallbackEnvironment, providerName } from "./pi-config.mjs";
 
 export function classifyReviewError(error) {
   const message = error?.message || "";
-  if (/^Pi response failed: (authentication|invalid_request|aborted)$/.test(message)) return "model_request";
-  if (/^Pi response failed: rate_limit$/.test(message)) return "model_rate_limit";
-  if (/^Pi response failed: length$/.test(message)) return "model_length";
-  if (/^Pi execution timeout$/.test(message)) return "model_timeout";
-  if (/^Pi response failed: error$/.test(message)) return "model_response";
-  if (/^Pi turn limit|^Pi finished without submitting|^Pi did not complete/.test(message)) return "model_incomplete";
+  if (/^(Pi|Claude) response failed: (authentication|invalid_request|aborted)$/.test(message)) return "model_request";
+  if (/^(Pi|Claude) response failed: rate_limit$/.test(message)) return "model_rate_limit";
+  if (/^(Pi|Claude) response failed: length$/.test(message)) return "model_length";
+  if (/^(Pi|Claude) execution timeout$/.test(message)) return "model_timeout";
+  if (/^(Pi|Claude) response failed: (error|connection)$/.test(message)) return "model_response";
+  if (/^Claude response failed: credit$/.test(message)) return "model_credit";
+  if (/^Claude response failed: (refusal|context)$/.test(message)) return "model_refusal";
+  if (/^Claude response failed: token_exchange$|^GitHub identity token /.test(message)) return "model_auth";
+  if (/^(Pi|Claude) (turn limit|finished without submitting|did not complete)/.test(message)) return "model_incomplete";
   if (/^Cannot verify previous issue reviews/.test(message)) return "history";
   if (/^Exa .*\(HTTP (429|5\d\d)\)$/.test(message)) return "research_transient";
   if (/^Exa /.test(message)) return "research";
@@ -32,12 +35,12 @@ export async function runHeldReview(run, options, attempts) {
       const category = classifyReviewError(error);
       attempts.push({ provider, status: "failure", error: category });
       if (attempts.length >= 2) throw error;
-      if (["model_response", "model_timeout", "model_rate_limit", "model_length", "model_incomplete"].includes(category)) {
+      if (["model_response", "model_timeout", "model_rate_limit", "model_length", "model_incomplete", "model_credit", "model_refusal"].includes(category)) {
         const fallback = fallbackEnvironment(env);
         if (fallback) env = fallback;
-        else if (category === "model_incomplete") throw error;
+        else if (["model_incomplete", "model_credit", "model_refusal"].includes(category)) throw error;
         else if (category === "model_length") {
-          const tokens = Number(env.AI_MAX_TOKENS || 8192);
+          const tokens = Number(env.AI_MAX_TOKENS || defaultMaxTokens(env));
           if (tokens >= 32768) throw error;
           env = { ...env, AI_MAX_TOKENS: String(Math.min(tokens * 2, 32768)) };
         }

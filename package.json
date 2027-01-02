@@ -12,6 +12,7 @@
     "issue-approval": "node scripts/issue-approval.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "1.25.0",
     "@earendil-works/pi-ai": "1.12.0",
     "@earendil-works/pi-coding-agent": "1.12.0",
     "typebox": "1.3.27"

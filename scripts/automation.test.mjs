@@ -53,12 +53,12 @@ test("fetched URLs count as evidence but require an independent source", async (
   validateEvidence({ ...p, evidenceUrls: [...p.evidenceUrls, review] }, { ...options, searched: new Set([review]) });
 });
 
-test("defaults to DeepSeek and requires only its key", () => {
-  const config = resolveConfig({ DEEPSEEK_API_KEY: "test" });
+test("DeepSeek and Kimi require only their own key", () => {
+  const config = resolveConfig({ AI_PROVIDER: "deepseek", DEEPSEEK_API_KEY: "test" });
   assert.equal(config.provider, "deepseek");
   assert.equal(config.model.id, DEEPSEEK_DEFAULT_MODEL);
   assert.equal(config.model.baseUrl, "https://api.deepseek.com");
-  assert.throws(() => resolveConfig({}), /DEEPSEEK_API_KEY/);
+  assert.throws(() => resolveConfig({ AI_PROVIDER: "deepseek" }), /DEEPSEEK_API_KEY/);
   assert.equal(resolveConfig({ AI_PROVIDER: "kimi", KIMI_API_KEY: "t" }).model.compat.maxTokensField, "max_completion_tokens");
 });
 
@@ -68,7 +68,7 @@ test("Qwen uses the official pay-as-you-go endpoint and supports model overrides
   assert.equal(config.model.baseUrl, "https://dashscope-intl.aliyuncs.com/compatible-mode/v1");
   assert.equal(resolveConfig({ AI_PROVIDER: "qwen", AI_MODEL: "qwen3.8-max-0902", DASHSCOPE_API_KEY: "test" }).model.id, "qwen3.8-max-0902");
   assert.throws(() => resolveConfig({ AI_PROVIDER: "other" }), /AI_PROVIDER/);
-  assert.throws(() => resolveConfig({ DEEPSEEK_API_KEY: "test", AI_MAX_TURNS: "0" }), /AI_MAX_TURNS/);
+  assert.throws(() => resolveConfig({ AI_PROVIDER: "deepseek", DEEPSEEK_API_KEY: "test", AI_MAX_TURNS: "0" }), /AI_MAX_TURNS/);
 });
 
 test("accepts matching additions in all three languages", () => {
@@ -214,7 +214,7 @@ test("real Pi SDK executes only custom tools and persists only a successful full
     stream.push(message.stopReason === "error" ? { type: "error", reason: "error", error: message } : { type: "done", reason: message.stopReason, message });
     return stream;
   });
-  const env = { DEEPSEEK_API_KEY: "test-only", EXA_API_KEY: "test-only", AI_TIMEOUT_SECONDS: "5" };
+  const env = { AI_PROVIDER: "deepseek", DEEPSEEK_API_KEY: "test-only", EXA_API_KEY: "test-only", AI_TIMEOUT_SECONDS: "5" };
   const requiredUrl = "https://new.example/";
   const added = await runAutomation({ cwd, env, prompt: "Add New", approved: true, requiredUrl, issueUrl: "https://github.com/o/r/issues/1" });
   assert.deepEqual(added, { status: "processed", reason: "Added New", placement: "readme", manualReason: undefined, checks: proposal().checks, evidenceUrls: ["https://new.example/"], scores, security: security(), securitySignals: [], replacement: undefined });
@@ -262,7 +262,7 @@ test("fetch_page only reads issue URLs", async t => {
     stream.push({ type: "done", reason: message.stopReason, message });
     return stream;
   });
-  const env = { DEEPSEEK_API_KEY: "test-only", EXA_API_KEY: "test-only", AI_TIMEOUT_SECONDS: "5" };
+  const env = { AI_PROVIDER: "deepseek", DEEPSEEK_API_KEY: "test-only", EXA_API_KEY: "test-only", AI_TIMEOUT_SECONDS: "5" };
   await assert.rejects(runAutomation({ cwd, env, prompt: "Check", fetchableUrls: ["https://issue.example/"] }), /without submitting/);
   const texts = toolResults.map(message => message.content.map(part => part.text).join(""));
   assert.equal(toolResults.length, 7);
@@ -303,7 +303,7 @@ test("a fetched second-domain page is not independent evidence unless the mainta
     stream.push({ type: "done", reason: message.stopReason, message });
     return stream;
   });
-  const env = { DEEPSEEK_API_KEY: "test-only", EXA_API_KEY: "test-only", AI_TIMEOUT_SECONDS: "5" };
+  const env = { AI_PROVIDER: "deepseek", DEEPSEEK_API_KEY: "test-only", EXA_API_KEY: "test-only", AI_TIMEOUT_SECONDS: "5" };
   const options = { cwd, env, prompt: "Add New", requiredUrl, fetchableUrls: [requiredUrl, review] };
   await assert.rejects(runAutomation(options), /without submitting/);
   assert.match(toolResults.at(-1).content.map(part => part.text).join(""), /independent source/);
@@ -343,7 +343,7 @@ test("security signals from the issue and fetched pages hold a non-vendor tool f
     stream.push({ type: "done", reason: message.stopReason, message });
     return stream;
   });
-  const env = { DEEPSEEK_API_KEY: "test-only", EXA_API_KEY: "test-only", AI_TIMEOUT_SECONDS: "5" };
+  const env = { AI_PROVIDER: "deepseek", DEEPSEEK_API_KEY: "test-only", EXA_API_KEY: "test-only", AI_TIMEOUT_SECONDS: "5" };
   const options = { cwd, env, prompt: "Add New", requiredUrl, fetchableUrls: [requiredUrl, repo], issueText: ["Add New", "Please add a hosted MCP"] };
   await assert.rejects(runAutomation(options), /without submitting/);
   assert.match(toolResults.at(-1).content.map(part => part.text).join(""), /Security signals found \(credential in https:\/\/new\.example\/, vault in https:\/\/new\.example\/\)/);
@@ -386,7 +386,7 @@ test("weekly results cannot include security", async t => {
     stream.push({ type: "done", reason: message.stopReason, message });
     return stream;
   });
-  const env = { DEEPSEEK_API_KEY: "test-only", EXA_API_KEY: "test-only", AI_TIMEOUT_SECONDS: "5" };
+  const env = { AI_PROVIDER: "deepseek", DEEPSEEK_API_KEY: "test-only", EXA_API_KEY: "test-only", AI_TIMEOUT_SECONDS: "5" };
   await assert.rejects(runAutomation({ cwd, env, prompt: "Weekly", weekly: true }), /without submitting/);
   assert.match(toolResults.at(-1).content.map(part => part.text).join(""), /Weekly results cannot include .*security/);
 });
@@ -445,7 +445,7 @@ test("a successful weekly run with no additions still expires old recent-update 
     stream.push({ type: "done", reason: message.stopReason, message });
     return stream;
   });
-  const result = await runAutomation({ cwd, env: { DEEPSEEK_API_KEY: "test", EXA_API_KEY: "test" }, prompt: "Research", weekly: true });
+  const result = await runAutomation({ cwd, env: { AI_PROVIDER: "deepseek", DEEPSEEK_API_KEY: "test", EXA_API_KEY: "test" }, prompt: "Research", weekly: true });
   assert.equal(result.status, "unchanged");
   for (const file of README_FILES) {
     const updated = await readFile(join(cwd, file), "utf8");

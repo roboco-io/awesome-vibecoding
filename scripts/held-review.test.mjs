@@ -99,7 +99,7 @@ test("recorded cases keep their expected policy decisions and evidence gaps", ()
 });
 
 test("an explicit fallback uses only its own credentials, model and endpoint", async t => {
-  const env = { HELD_REVIEW: "true", ISSUE_NUMBER: "5", ISSUE_BODY: primary, RUNNER_TEMP: await tempDir(t),
+  const env = { AI_PROVIDER: "deepseek", HELD_REVIEW: "true", ISSUE_NUMBER: "5", ISSUE_BODY: primary, RUNNER_TEMP: await tempDir(t),
     AI_MODEL: "custom", AI_BASE_URL: "https://custom.example", DEEPSEEK_API_KEY: "primary-secret",
     AI_FALLBACK_PROVIDER: "kimi", KIMI_API_KEY: "fallback-secret", EXA_API_KEY: "search-secret" };
   let calls = 0;
