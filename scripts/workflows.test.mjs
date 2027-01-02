@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFile, mkdtemp, writeFile, rm } from "node:fs/promises";
+import { readFile, readdir, mkdtemp, writeFile, rm } from "node:fs/promises";
 import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -76,7 +76,7 @@ test("all automation entrypoints use registered organization secrets and preserv
     const agent = steps.find(step => /^node scripts\//.test(step.run || ""));
     assert.ok(agent, `${name}: missing agent entrypoint`);
     for (const key of ["DEEPSEEK_API_KEY", "KIMI_API_KEY", "DASHSCOPE_API_KEY", "EXA_API_KEY"]) assert.equal(agent.env[key], `\${{ secrets.${key} }}`);
-    assert.equal(agent.env.AI_PROVIDER, "${{ vars.AI_PROVIDER || 'deepseek' }}");
+    assert.equal(agent.env.AI_PROVIDER, "${{ vars.AI_PROVIDER || 'claude' }}");
     assert.doesNotMatch(JSON.stringify(data), /ANTHROPIC_API_KEY|PERPLEXITY_API_KEY|Claude Code/);
   }
 });
@@ -259,5 +259,55 @@ test("daily review uses the last successful scheduled start and ignores PRs, clo
     items = [];
     await run();
     assert.equal(output, "[]");
+  }
+});
+
+const AGENT_JOBS = [["weekly-update", "update-readme"], ["auto-process-issue", "validate-and-process"], ["issue-approval", "handle-approve"], ["reassess", "review"]];
+const ALL_WORKFLOWS = (await readdir(new URL("../.github/workflows/", import.meta.url))).filter(file => /\.ya?ml$/.test(file));
+
+test("test_id_token_scope: only the agent jobs and the reassess caller may mint an identity token", async () => {
+  const granted = [];
+  for (const file of ALL_WORKFLOWS) {
+    const data = await workflow(file.replace(/\.yml$/, ""));
+    assert.notEqual(data.permissions?.["id-token"], "write", `${file}: workflow level`);
+    assert.notEqual(data.permissions, "write-all", file);
+    for (const [name, job] of Object.entries(data.jobs)) {
+      assert.notEqual(job.permissions, "write-all", `${file}: ${name}`);
+      if (job.permissions?.["id-token"] === "write") granted.push(`${file.replace(/\.yml$/, "")}/${name}`);
+    }
+  }
+  const expected = [...AGENT_JOBS.map(([file, job]) => `${file}/${job}`), "review-lifecycle/reassess"];
+  assert.deepEqual(granted.sort(), expected.sort());
+});
+
+test("agent jobs keep the permissions they already used", async () => {
+  const expected = {
+    "weekly-update/update-readme": { contents: "write", "id-token": "write" },
+    "auto-process-issue/validate-and-process": { contents: "write", issues: "write", "id-token": "write" },
+    "issue-approval/handle-approve": { contents: "write", issues: "write", "id-token": "write" },
+    "reassess/review": { contents: "read", issues: "read", "id-token": "write" },
+    "review-lifecycle/reassess": { contents: "read", issues: "read", actions: "read", "id-token": "write" },
+  };
+  for (const [key, permissions] of Object.entries(expected)) {
+    const [file, job] = key.split("/");
+    assert.deepEqual((await workflow(file)).jobs[job].permissions, permissions, key);
+  }
+});
+
+test("test_no_api_key: no workflow mentions ANTHROPIC_API_KEY", async () => {
+  for (const file of ALL_WORKFLOWS) {
+    assert.doesNotMatch(await readFile(new URL(`../.github/workflows/${file}`, import.meta.url), "utf8"), /ANTHROPIC_API_KEY/, file);
+  }
+});
+
+test("each agent step defaults to Claude with workload identity variables", async () => {
+  for (const [file, job] of AGENT_JOBS) {
+    const agent = (await workflow(file)).jobs[job].steps.find(step => /^node scripts\//.test(step.run || ""));
+    assert.equal(agent.env.AI_PROVIDER, "${{ vars.AI_PROVIDER || 'claude' }}", file);
+    assert.equal(agent.env.AI_EFFORT, "${{ vars.AI_EFFORT }}", file);
+    for (const name of ["ANTHROPIC_FEDERATION_RULE_ID", "ANTHROPIC_ORGANIZATION_ID", "ANTHROPIC_SERVICE_ACCOUNT_ID", "ANTHROPIC_WORKSPACE_ID"]) {
+      assert.equal(agent.env[name], `\${{ vars.${name} }}`, `${file}: ${name}`);
+    }
+    for (const key of ["DEEPSEEK_API_KEY", "KIMI_API_KEY", "DASHSCOPE_API_KEY", "EXA_API_KEY"]) assert.equal(agent.env[key], `\${{ secrets.${key} }}`, file);
   }
 });

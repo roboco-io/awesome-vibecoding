@@ -69,6 +69,10 @@ jobs:
     if: needs.select.outputs.numbers != '[]' && (github.event_name == 'schedule' || inputs.numbers != '')
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: read
+      issues: read
+      id-token: write
     strategy:
       fail-fast: false
       max-parallel: 8
@@ -103,7 +107,12 @@ jobs:
       - name: Assess in disposable checkout
         id: pi
         env:
-          AI_PROVIDER: ${{ vars.AI_PROVIDER || 'deepseek' }}
+          AI_PROVIDER: ${{ vars.AI_PROVIDER || 'claude' }}
+          AI_EFFORT: ${{ vars.AI_EFFORT }}
+          ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+          ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+          ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+          ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
           AI_FALLBACK_PROVIDER: ${{ vars.AI_FALLBACK_PROVIDER }}
           AI_MODEL: ${{ vars.AI_MODEL }}
           AI_BASE_URL: ${{ vars.AI_BASE_URL }}
